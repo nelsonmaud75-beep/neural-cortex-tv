@@ -316,9 +316,10 @@
     .kb-lbl { font-size: 10.5px; color: #9cb0cc; margin-top: 2px; }
 
     .feed-title {
-      font-size: 11px; font-weight: 700; color: #b8c7de;
-      letter-spacing: 1px; margin-bottom: 6px;
+      font-size: 10.5px; font-weight: 700; color: #b8c7de;
+      letter-spacing: 0.6px; margin-bottom: 6px;
       display: flex; justify-content: space-between; align-items: center;
+      white-space: nowrap;
     }
     .feed-list { flex: 1; overflow-y: auto; }
     .feed-list::-webkit-scrollbar { width: 2.5px; }
@@ -336,15 +337,17 @@
 
     .botbar {
       position: fixed; left: 0; right: 0; bottom: 0; height: 34px;
-      padding: 0 20px; z-index: 20;
+      padding: 0 14px; z-index: 20;
       display: flex; align-items: center; justify-content: space-between;
       background: rgba(7, 10, 17, 0.96);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-family: Consolas, monospace; font-size: 11.5px; color: #9cb0cc;
+      font-family: Consolas, monospace; font-size: 10.5px; color: #9cb0cc;
+      white-space: nowrap; overflow: hidden;
     }
-    .bb-l span { margin-right: 18px; }
+    .bb-l, .bb-r { display: flex; align-items: center; white-space: nowrap; }
+    .bb-l span { margin-right: 12px; }
     .bb-l b { color: #ffffff; }
-    .bb-r span { margin-left: 14px; }
+    .bb-r span { margin-left: 10px; }
     .bb-r b { color: #34d399; }
     .audio-btn {
       display: inline-flex; align-items: center; cursor: pointer;
@@ -479,7 +482,7 @@
           </div>
 
           <div class="feed-title">
-            <span>REAL-TIME SIGNAL · 全域遥测</span>
+            <span>REAL-TIME SIGNAL · 遥测</span>
             <span id="feedMode" style="color:#34d399">LIVE</span>
           </div>
           <div class="feed-list" id="feedList"></div>
@@ -490,12 +493,12 @@
 
   <footer class="botbar">
     <div class="bb-l">
-      <span>实库资产：法则 <b id="stRules">12</b> · 知识 <b id="stKnow">26</b> · 技能 <b id="stSkills">9</b> · 复盘 <b id="stDec">11</b> · 竞品 <b id="stComp">6</b></span>
-      <span>图谱：<b id="stGraph" style="color:#67e8f9">135 节点 / 615 边</b></span>
+      <span>资产：法则 <b id="stRules">12</b> · 知识 <b id="stKnow">26</b> · 技能 <b id="stSkills">9</b> · 复盘 <b id="stDec">11</b> · 竞品 <b id="stComp">6</b></span>
+      <span>图谱 <b id="stGraph" style="color:#67e8f9">135 / 615</b></span>
     </div>
     <div class="bb-r">
       <button class="audio-btn" id="btnAudio" onclick="toggleAudio()">🔊 星际律动 96BPM</button>
-      <span id="liveSyncBadge" style="color:#34d399">● 实盘 LIVE · v9</span>
+      <span id="liveSyncBadge" style="color:#34d399">● LIVE · v10</span>
       <span>FPS <b id="fpsNum">60</b></span>
     </div>
   </footer>
@@ -680,7 +683,7 @@
         document.getElementById('kpiNodes').textContent = vCount + 24;
         document.getElementById('kpiEdges').textContent = eCount;
         document.getElementById('kpiOnline').textContent = onPC + '/' + pcs.length;
-        document.getElementById('stGraph').textContent = vCount + ' 节点 / ' + eCount + ' 边';
+        document.getElementById('stGraph').textContent = vCount + ' / ' + eCount;
 
         var biz = st.biz_metrics || null;
         if (biz) {
@@ -694,14 +697,14 @@
           fmEl.textContent = '● LIVE ' + shm;
           fmEl.style.color = '#34d399';
           if (lbEl) {
-            lbEl.textContent = '● 实盘 LIVE · ' + shm + ' 同步 · v9';
+            lbEl.textContent = '● LIVE ' + shm + ' · v10';
             lbEl.style.color = '#34d399';
           }
         } else if (mode === 'live') {
           fmEl.textContent = 'SYNCING…';
           fmEl.style.color = '#f5b963';
           if (lbEl) {
-            lbEl.textContent = '◌ 连接实盘后台中 · v9';
+            lbEl.textContent = '◌ 同步中 · v10';
             lbEl.style.color = '#f5b963';
           }
         } else {
