@@ -408,7 +408,7 @@
     </div>
 
     <div class="tb-right">
-      <button class="pill-btn live-on" id="btnLive" onclick="setMode('live')">实盘 LIVE</button>
+      <button class="pill-btn live-on" id="btnLive" class="pill-btn live-on" onclick="setMode('live')">实盘 LIVE</button>
       <button class="pill-btn" id="btnDemo" onclick="setMode('demo')">演示 DEMO</button>
       <button class="pill-btn active" id="btnAuto" onclick="toggleAuto()">自动巡航</button>
       <span class="pill-btn live-on">TV 4K · v8</span>
@@ -490,12 +490,12 @@
 
   <footer class="botbar">
     <div class="bb-l">
-      <span>实库资产：法则 <b id="stRules">11</b> · 知识 <b id="stKnow">21</b> · 技能 <b id="stSkills">9</b> · 复盘 <b id="stDec">2</b></span>
-      <span>图谱：<b id="stGraph" style="color:#67e8f9">96 节点 / 472 边</b></span>
+      <span>实库资产：法则 <b id="stRules">12</b> · 知识 <b id="stKnow">26</b> · 技能 <b id="stSkills">9</b> · 复盘 <b id="stDec">11</b> · 竞品 <b id="stComp">6</b></span>
+      <span>图谱：<b id="stGraph" style="color:#67e8f9">135 节点 / 615 边</b></span>
     </div>
     <div class="bb-r">
       <button class="audio-btn" id="btnAudio" onclick="toggleAudio()">🔊 星际律动 96BPM</button>
-      <span>超清 4K 音画同步 · v8</span>
+      <span id="liveSyncBadge" style="color:#34d399">● 实盘 LIVE · v9</span>
       <span>FPS <b id="fpsNum">60</b></span>
     </div>
   </footer>
@@ -510,60 +510,75 @@
       var CORE_ITEMS = [
         { id: 'LLM_CORE',   title: '智能大脑',     sub: 'Antigravity L2 · 自由策略中枢', status: 'working', tag: '核心', color: '#d8b4fe', desc: '突破固定脚本限制，结合现实库存、账本与竞品约束构思高胜率运营破局方案。', links: ['数据校准', 'SABC词库', '运营方案', '运营方案验证'] },
         { id: 'LLM_RED',    title: '运营方案验证', sub: 'SKILL-07 · 多维自检反证引擎',   status: 'working', tag: '校验', color: '#f472b6', desc: '从盲区、非一刀切、反证、可逆、现实五维严格拷打每一份方案，不通过禁止落地。', links: ['智能大脑', '多维参考', '广告流量', 'DEC进化'] },
-        { id: 'LLM_VISION', title: '多维视角',     sub: '视觉合规审图 × 痛点转译大脑',   status: 'working', tag: '视觉', color: '#f5d595', desc: '锁定纯白底主图合规红线，将压缩沙发 48-72h 回弹痛点转译为高转化辅图与短视频。', links: ['视觉', '周曲线', 'PC-03', 'ASPANO'] },
+        { id: 'LLM_VISION', title: '多维视角',     sub: '视觉合规审图 × 痛点转译大脑',   status: 'working', tag: '视觉', color: '#f5d595', desc: '锁定纯白底主图合规红线，将压缩沙发 48-72h 回弹痛点转译为高转化辅图与短视频。', links: ['视觉', '周曲线', 'PC-03', 'STORE-02'] },
         { id: 'LLM_RUFUS',  title: 'MOC',          sub: '图谱枢纽 × COSMO/Rufus 语义',   status: 'working', tag: '枢纽', color: '#67e8f9', desc: '串联全库知识图谱与对话导购意图，构建场景-证据-利益五点与 8 条预埋 QA 喂料。', links: ['竞品雷达', '卖家精灵', '紫鸟', 'SABC词库'] }
       ];
 
       var FUNC_ITEMS = [
-        { id: 'FN_ZINIAO', title: '紫鸟',     sub: '本地直采 SERP / SQP / 广告数据', status: 'working', tag: '采集', color: '#38bdf8', desc: '单店独立环境 0 弹窗直采前端搜索结果、品牌词与广告 CPC，严格保障 0 串店。', links: ['PC-01', 'ASPANO', '数据校准', 'MOC'] },
+        { id: 'FN_ZINIAO', title: '紫鸟',     sub: '本地直采 SERP / SQP / 广告数据', status: 'working', tag: '采集', color: '#38bdf8', desc: '单店独立环境 0 弹窗直采前端搜索结果、品牌词与广告 CPC，严格保障 0 串店。', links: ['PC-01', 'STORE-02', '数据校准', 'MOC'] },
         { id: 'FN_MCP',    title: '卖家精灵', sub: 'MCP 5+2+1 竞品与 90 天趋势',     status: 'working', tag: 'MCP',  color: '#38bdf8', desc: '通过卖家精灵 MCP 实时拉取竞品月销、价格带与关键词反查，补齐后台视野盲区。', links: ['PC-02', '竞品雷达', 'SABC词库', 'MOC'] },
         { id: 'FN_CLEAN',  title: '数据校准', sub: 'PB-011 98%-102% 完整率硬校验',   status: 'working', tag: '门禁', color: '#38bdf8', desc: '自动校验单店报表完整率与多父体双轨转化率，数据缺口超限直接阻断决策。', links: ['紫鸟', '智能大脑', 'PC-01', '多维参考'] },
         { id: 'FN_SCOUT',  title: '竞品雷达', sub: '14 天保质期 · 降价/断货预警',     status: 'working', tag: '雷达', color: '#e8c27a', desc: '监控核心竞品降价、掉星、断货与评论痛点突变，过期情报自动触发复查。', links: ['卖家精灵', 'SABC词库', 'MOC', '运营方案'] },
-        { id: 'FN_SABC',   title: 'SABC词库', sub: 'PB-001 / PB-008 四层词库与禁否词', status: 'working', tag: '词库', color: '#e8c27a', desc: '构建 S/A/B/C 四层精准词库，聚焦 B 级高转化痛点长尾，严守纯精准禁否词红线。', links: ['竞品雷达', '广告流量', '智能大脑', 'LANGSHU'] },
-        { id: 'FN_BULK',   title: '广告流量', sub: 'Bulk 2.0 1-1-1-1 流量结构表',     status: 'working', tag: '流量', color: '#e8c27a', desc: '按 1-1-1-1 架构生成默认 paused 广告上传草稿，严控预算上限与 TACOS 盈亏线。', links: ['SABC词库', '运营方案验证', 'ASPANO', 'LANGSHU'] },
-        { id: 'FN_VISUAL', title: '视觉',     sub: '主图纯白底 + 15s 回弹短视频工单', status: 'working', tag: '出图', color: '#e8c27a', desc: '输出 ComfyUI 沙发视觉链路工单，确保产品结构不形变、比例真实、卖点直击痛点。', links: ['多维视角', 'PC-03', 'LAB_084', 'ASPANO'] },
-        { id: 'FN_TREND',  title: '周曲线',   sub: '单店会话 / 订单 / CVR 斜率监测',  status: 'working', tag: '曲线', color: '#818cf8', desc: '追踪每周会话、自然单与广告单趋势斜率，定位流量瓶颈或转化异常。', links: ['多维视角', '视觉', '运营方案', 'LAB_084'] },
+        { id: 'FN_SABC',   title: 'SABC词库', sub: 'PB-001 / PB-008 四层词库与禁否词', status: 'working', tag: '词库', color: '#e8c27a', desc: '构建 S/A/B/C 四层精准词库，聚焦 B 级高转化痛点长尾，严守纯精准禁否词红线。', links: ['竞品雷达', '广告流量', '智能大脑', 'STORE-01'] },
+        { id: 'FN_BULK',   title: '广告流量', sub: 'Bulk 2.0 1-1-1-1 流量结构表',     status: 'working', tag: '流量', color: '#e8c27a', desc: '按 1-1-1-1 架构生成默认 paused 广告上传草稿，严控预算上限与 TACOS 盈亏线。', links: ['SABC词库', '运营方案验证', 'STORE-02', 'STORE-01'] },
+        { id: 'FN_VISUAL', title: '视觉',     sub: '主图纯白底 + 15s 回弹短视频工单', status: 'working', tag: '出图', color: '#e8c27a', desc: '输出 ComfyUI 沙发视觉链路工单，确保产品结构不形变、比例真实、卖点直击痛点。', links: ['多维视角', 'PC-03', 'STORE-03', 'STORE-02'] },
+        { id: 'FN_TREND',  title: '周曲线',   sub: '单店会话 / 订单 / CVR 斜率监测',  status: 'working', tag: '曲线', color: '#818cf8', desc: '追踪每周会话、自然单与广告单趋势斜率，定位流量瓶颈或转化异常。', links: ['多维视角', '视觉', '运营方案', 'STORE-03'] },
         { id: 'FN_RACE',   title: '运营方案', sub: '利润防守 / 排名推升 / COSMO 择优', status: 'working', tag: '方案', color: '#818cf8', desc: '针对单店真实库存与毛利，多策略横向对比择优，拒绝拍脑袋一刀切动作。', links: ['智能大脑', '周曲线', 'DEC进化', '运营方案验证'] },
         { id: 'FN_DEC',    title: 'DEC进化',  sub: 'T+7 / T+14 / T+30 单变量复盘',    status: 'idle',    tag: '复盘', color: '#818cf8', desc: '登记每次核心动作的预期假设，到期回填结果，证伪即自动反哺修正知识库规则。', links: ['运营方案', '运营方案验证', '多维参考', '警告'] },
         { id: 'FN_AUDIT',  title: '多维参考', sub: 'PASS / COND / BLOCK 上桌门禁',    status: 'working', tag: '审计', color: '#34d399', desc: '串联规则、知识卡与历史复盘提供多维交叉参考，未达标方案一律标红拦截。', links: ['运营方案验证', '物流', '警告', 'STORE_04'] },
-        { id: 'FN_GUARD',  title: '物流',     sub: '美仓 FBM · EDD 2-6天 / ODR<1%',   status: 'working', tag: '护栏', color: '#34d399', desc: '守护美仓海外仓直发截单、TB117/CPC 合规、退货残值止损与账号 ODR<1% 红线。', links: ['多维参考', '紫鸟', 'PC-01', 'ASPANO', '警告'] }
+        { id: 'FN_GUARD',  title: '物流',     sub: '美仓 FBM · EDD 2-6天 / ODR<1%',   status: 'working', tag: '护栏', color: '#34d399', desc: '守护美仓海外仓直发截单、TB117/CPC 合规、退货残值止损与账号 ODR<1% 红线。', links: ['多维参考', '紫鸟', 'PC-01', 'STORE-02', '警告'] }
       ];
 
       var MACHINE_META = {
-        'PC-01': { code: 'PC-01', title: 'PC-01 · 总部主控',   desc: 'ASPANO_US 主控 · 战略、数据校准与账本中枢', color: '#67e8f9', links: ['紫鸟', '数据校准', '物流', 'ASPANO', 'LANGSHU'] },
-        'PC-02': { code: 'PC-02', title: 'PC-02 · 选品MCP节点', desc: '卖家精灵 MCP 竞品拆解与 SABC 词库采集',    color: '#fbbf24', links: ['卖家精灵', '竞品雷达', 'SABC词库', 'MOC'] },
-        'PC-03': { code: 'PC-03', title: 'PC-03 · 视觉出图站',  desc: '视觉链路渲染 · 主辅图与 15s 回弹短视频',   color: '#34d399', links: ['视觉', '多维视角', '周曲线', 'LAB_084'] },
-        'PC-04': { code: '警告',  title: '警告 · 风控哨兵',     desc: 'ODR / 退货结案与账号健康实时预警守护',     color: '#ff4d6d', links: ['多维参考', '物流', 'DEC进化', 'STORE_04'] }
+        'PC-01': { code: 'PC-01', title: 'PC-01 · 总部主控',   desc: '总部战略、数据校准、知识图谱与总账中枢', color: '#67e8f9', links: ['紫鸟', '数据校准', '物流', 'STORE-01', 'STORE-02'] },
+        'PC-02': { code: 'PC-02', title: 'PC-02 · 选品MCP节点', desc: '卖家精灵 MCP 竞品拆解与 SABC 词库采集', color: '#fbbf24', links: ['卖家精灵', '竞品雷达', 'SABC词库', 'MOC'] },
+        'PC-03': { code: 'PC-03', title: 'PC-03 · 视觉出图站',  desc: 'AIGC 视觉链路渲染 · 主辅图与短视频工单', color: '#34d399', links: ['视觉', '多维视角', '周曲线', 'STORE-01'] },
+        'PC-04': { code: '警告',  title: '警告 · 风控哨兵',     desc: 'ODR / 退货结案与实盘告警实时预警守护',   color: '#ff4d6d', links: ['多维参考', '物流', 'DEC进化', 'STORE-04'] }
       };
 
+      var LIVE_GIST_ID = '6a4c4ee3ef8489a840c5972e7c105841';
+      var LIVE_GIST_API = 'https://api.github.com/gists/' + LIVE_GIST_ID;
+      var LIVE_GIST_RAW = 'https://gist.githubusercontent.com/nelsonmaud75-beep/' + LIVE_GIST_ID + '/raw/live_state.json';
+
+      function getQueryParam(key) {
+        var q = window.location.search || '';
+        if (q.indexOf('?') === 0) q = q.slice(1);
+        var parts = q.split('&');
+        for (var i = 0; i < parts.length; i++) {
+          var kv = parts[i].split('=');
+          if (decodeURIComponent(kv[0] || '') === key) return decodeURIComponent(kv[1] || '');
+        }
+        return '';
+      }
+      var CUSTOM_HUB_URL = getQueryParam('hub');
+
       var HUB_NAMES = { core: '智能大脑', pc: '工作电脑', func: '功能神经簇', store: '在营单店', vault: '实库图谱' };
-      var mode = 'demo';
+      var mode = 'live';
       var autoTour = true;
       var activeHub = 'func';
       var activeItemId = 'FN_ZINIAO';
       var searchText = '';
       var liveState = null;
+      var liveConnected = false;
+      var lastSyncHm = '';
       var currentItemsCache = [];
 
       function getDemoState() {
         var ts = new Date().toTimeString().slice(0, 8);
         return {
-          lan_url: (liveState && liveState.lan_url) || 'NEURAL-TV-HUB',
-          join_cmd_example: (liveState && liveState.join_cmd_example) || 'TV-DISPLAY-MODE',
-          brain_stats: (liveState && liveState.brain_stats) || { rules: 11, knowledge: 21, skills: 9, decisions: 2 },
-          vault_graph: { nodes: [{"id": "v1", "label": "品类大脑总枢纽", "group": "hub", "degree": 40, "path": "核心图谱枢纽"}, {"id": "v2", "label": "Listing 全维度诊断", "group": "skill", "degree": 36, "path": "运营技能引擎"}, {"id": "v3", "label": "核心转化率计分法则", "group": "rule", "degree": 35, "path": "运营计分法则"}, {"id": "v4", "label": "2026 平台规则总纲", "group": "hub", "degree": 33, "path": "核心图谱枢纽"}, {"id": "v5", "label": "美仓物流履约红线", "group": "redline", "degree": 29, "path": "合规风控护栏"}, {"id": "v6", "label": "CPC 竞价与预算护栏", "group": "rule", "degree": 28, "path": "运营计分法则"}, {"id": "v7", "label": "多维反证审计标准", "group": "skill", "degree": 26, "path": "运营方案验证"}, {"id": "v8", "label": "SABC 四层词库框架", "group": "knowledge", "degree": 25, "path": "知识底卡库"}, {"id": "v9", "label": "压缩沙发视觉痛点库", "group": "knowledge", "degree": 24, "path": "视觉转译资产"}, {"id": "v10", "label": "竞品 5+2+1 拆解模型", "group": "competitor", "degree": 23, "path": "竞品雷达模型"}, {"id": "v11", "label": "Rufus / COSMO 语料", "group": "knowledge", "degree": 22, "path": "对话导购资产"}, {"id": "v12", "label": "DEC 周期复盘进化树", "group": "decision", "degree": 19, "path": "复盘决策资产"}], edges: [], node_count: 96, edge_count: 472 },
+          lan_url: (liveState && liveState.lan_url) || 'LIVE-CLOUD-SYNC',
+          join_cmd_example: (liveState && liveState.join_cmd_example) || 'LIVE-SYNC-ACTIVE',
+          brain_stats: (liveState && liveState.brain_stats) || { rules: 12, knowledge: 26, skills: 9, decisions: 11, competitors: 6 },
+          biz_metrics: { health_rate_str: '99.4%', health_sub_str: '正在连接实时后台数据…', ahr: 200, violations: 0, odr_pct: 0, active_listings: 33, alert_count: 1 },
+          vault_graph: { nodes: [{"id": "v1", "label": "品类大脑总枢纽", "group": "hub", "degree": 40, "path": "核心图谱枢纽"}, {"id": "v2", "label": "Listing 全维度诊断", "group": "skill", "degree": 36, "path": "运营技能引擎"}, {"id": "v3", "label": "核心转化率计分法则", "group": "rule", "degree": 35, "path": "运营计分法则"}, {"id": "v4", "label": "2026 平台规则总纲", "group": "hub", "degree": 33, "path": "核心图谱枢纽"}], edges: [], node_count: 135, edge_count: 615 },
           machines: [
-            { machine_id: 'PC-01', status: 'working', current_task: 'ASPANO_US 美仓物流截单巡检 · 数据校准', active_store: 'ASPANO_US', stores: [{ store_id: 'ASPANO_US', fulfillment: 'fbm_us_warehouse' }, { store_id: 'LANGSHU_US', fulfillment: 'fbm_us_warehouse' }] },
-            { machine_id: 'PC-02', status: 'working', current_task: '卖家精灵 MCP · boneless couch 5+2+1 拆解', active_store: '', stores: [] },
-            { machine_id: 'PC-03', status: 'working', current_task: '视觉工坊 · 48-72h 回弹痛点辅图渲染', active_store: 'LAB_084', stores: [{ store_id: 'LAB_084', fulfillment: 'fbm_us_warehouse' }] },
-            { machine_id: 'PC-04', status: 'alert',   current_task: 'ODR 警告 · 1 笔待结案退货需今日处理', active_store: 'STORE_04', stores: [{ store_id: 'STORE_04', fulfillment: 'fbm_us_warehouse' }] }
+            { machine_id: 'PC-01', status: 'idle',    current_task: '正在拉取实盘后台状态…', active_store: '', stores: [{ store_id: 'STORE-02', fulfillment: 'fbm_us_warehouse' }] },
+            { machine_id: 'PC-02', status: 'offline', current_task: '等待运行心跳探针接入', active_store: '', stores: [] },
+            { machine_id: 'PC-03', status: 'offline', current_task: '等待接入心跳', active_store: '', stores: [{ store_id: 'STORE-01', fulfillment: 'standard' }] },
+            { machine_id: 'PC-04', status: 'alert',   current_task: '正在读取实盘健康告警…', active_store: '', stores: [] }
           ],
           events: [
-            { ts: ts, machine_id: '智能大脑', level: 'working', text: '智能大脑 × 运营方案验证完成 ASPANO_US 交叉校验' },
-            { ts: ts, machine_id: 'PC-02',    level: 'working', text: '卖家精灵 MCP 正在输出 S/A/B/C 四层精准词库' },
-            { ts: ts, machine_id: '警告',     level: 'alert',   text: 'ODR 警告：1 笔待处理退货需今日和平结案' },
-            { ts: ts, machine_id: 'PC-03',    level: 'working', text: '多维视角协同视觉工坊完成痛点辅图合规校验' },
-            { ts: ts, machine_id: 'PC-01',    level: 'working', text: '紫鸟直采报表通过 PB-011 数据校准（完整率 99.4%）' }
+            { ts: ts, machine_id: '智能大脑', level: 'working', text: '正在拉取本机实时后台遥测数据包…' }
           ]
         };
       }
@@ -661,18 +676,46 @@
         var eCount = vg.edge_count || (vg.edges ? vg.edges.length : 472);
         var onPC = pcs.filter(function (m) { return m.status !== 'offline'; }).length;
 
-        document.getElementById('orbSub').textContent = (vCount + 24) + ' 节点全链路串联';
+        document.getElementById('orbSub').textContent = (vCount + 24) + ' 节点实时串联';
         document.getElementById('kpiNodes').textContent = vCount + 24;
         document.getElementById('kpiEdges').textContent = eCount;
         document.getElementById('kpiOnline').textContent = onPC + '/' + pcs.length;
         document.getElementById('stGraph').textContent = vCount + ' 节点 / ' + eCount + ' 边';
-        document.getElementById('feedMode').textContent = mode === 'demo' ? 'DEMO' : 'LIVE';
 
-        var bs = st.brain_stats || { rules: 11, knowledge: 21, skills: 9, decisions: 2 };
+        var biz = st.biz_metrics || null;
+        if (biz) {
+          document.getElementById('kpiMain').textContent = biz.health_rate_str || '99.4%';
+          document.getElementById('kpiSub').textContent = biz.health_sub_str || ('AHR ' + (biz.ahr || 200) + ' · ODR ' + (biz.odr_pct || 0) + '%');
+        }
+        var fmEl = document.getElementById('feedMode');
+        var lbEl = document.getElementById('liveSyncBadge');
+        if (mode === 'live' && liveConnected) {
+          var shm = st.server_hm || lastSyncHm || '';
+          fmEl.textContent = '● LIVE ' + shm;
+          fmEl.style.color = '#34d399';
+          if (lbEl) {
+            lbEl.textContent = '● 实盘 LIVE · ' + shm + ' 同步 · v9';
+            lbEl.style.color = '#34d399';
+          }
+        } else if (mode === 'live') {
+          fmEl.textContent = 'SYNCING…';
+          fmEl.style.color = '#f5b963';
+          if (lbEl) {
+            lbEl.textContent = '◌ 连接实盘后台中 · v9';
+            lbEl.style.color = '#f5b963';
+          }
+        } else {
+          fmEl.textContent = 'DEMO';
+          fmEl.style.color = '#f5b963';
+        }
+
+        var bs = st.brain_stats || { rules: 12, knowledge: 26, skills: 9, decisions: 11, competitors: 6 };
         document.getElementById('stRules').textContent = bs.rules;
         document.getElementById('stKnow').textContent = bs.knowledge;
         document.getElementById('stSkills').textContent = bs.skills;
         document.getElementById('stDec').textContent = bs.decisions;
+        var stComp = document.getElementById('stComp');
+        if (stComp) stComp.textContent = bs.competitors != null ? bs.competitors : 6;
 
         var hubs = [
           { key: 'core',  num: 4,             name: '智能大脑',   desc: '核心策略 × 方案验证 × MOC', color: '#c084fc' },
@@ -1158,11 +1201,54 @@
         }
       }, 3800);
 
+      function xhrGetJson(url, onOk, onErr) {
+        try {
+          var xhr = new XMLHttpRequest();
+          xhr.open('GET', url, true);
+          xhr.timeout = 10000;
+          xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4) return;
+            if (xhr.status >= 200 && xhr.status < 300) {
+              try {
+                onOk(JSON.parse(xhr.responseText));
+              } catch (e) { if (onErr) onErr(e); }
+            } else {
+              if (onErr) onErr(xhr.status);
+            }
+          };
+          xhr.onerror = function () { if (onErr) onErr('net'); };
+          xhr.ontimeout = function () { if (onErr) onErr('timeout'); };
+          xhr.send();
+        } catch (e) {
+          if (onErr) onErr(e);
+        }
+      }
+
+      function applyLivePayload(d) {
+        if (!d || !d.vault_graph) return;
+        liveState = d;
+        liveConnected = true;
+        lastSyncHm = d.server_hm || new Date().toTimeString().slice(0, 8);
+        if (mode === 'live') renderAll();
+      }
+
       function fetchLive() {
-        fetch('/api/state', { cache: 'no-store' })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) { if (d) { liveState = d; if (mode === 'live') renderAll(); } })
-          .catch(function () {});
+        var bust = '?_=' + Date.now();
+        if (CUSTOM_HUB_URL) {
+          var base = CUSTOM_HUB_URL.replace(/\/+$/, '');
+          xhrGetJson(base + '/api/state' + bust, applyLivePayload, function () {});
+          return;
+        }
+        // 主源：Secret Gist API（0 CDN 缓存，75 秒轮询永不触发限流）
+        xhrGetJson(LIVE_GIST_API + bust, function (g) {
+          try {
+            var rawStr = g && g.files && g.files['live_state.json'] && g.files['live_state.json'].content;
+            if (rawStr) applyLivePayload(JSON.parse(rawStr));
+          } catch (e) {}
+        }, function () {
+          // 备源：Gist Raw CDN 无感降级
+          xhrGetJson(LIVE_GIST_RAW + bust, applyLivePayload, function () {});
+        });
       }
 
       window.addEventListener('resize', drawNeuralSvgTree);
@@ -1178,7 +1264,9 @@
 
       initSparkBars();
       renderAll();
-      // Standalone TV mode
+      // 启动即拉取第一包实盘真数据，并按周期自动实时同步！
+      fetchLive();
+      setInterval(fetchLive, CUSTOM_HUB_URL ? 4000 : 75000);
       tryUnlockAudio();
       updateAudioBtn();
       setInterval(stepSequencer, 156); // 96 BPM crisp 16th-note sci-fi rhythm!
