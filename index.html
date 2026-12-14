@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEURAL CORTEX · 全域神经作战中枢</title>
+  <title>SECOND BRAIN · 全域智能决策中枢</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -119,7 +119,7 @@
       padding: 14px 20px 12px 16px;
     }
 
-    /* COL 1: 2x HiDPI Retina Solar/Neural Core Orb */
+    /* COL 1: 2x HiDPI Retina Solar/SECOND BRAIN Orb */
     .col-orb {
       width: 13.5%; min-width: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -399,22 +399,22 @@
   <div class="top-trigger" id="topTrigger"></div>
   <header class="topbar" id="topBar">
     <div class="tb-left">
-      <div class="tb-logo"><span class="dot"></span>NEURAL CORTEX</div>
+      <div class="tb-logo"><span class="dot"></span>SECOND BRAIN ·</div>
     </div>
 
     <div class="tb-nav">
-      <button class="nav-btn active" id="nav_func" onclick="selectHub('func')">功能神经簇</button>
-      <button class="nav-btn" id="nav_core" onclick="selectHub('core')">智能大脑</button>
-      <button class="nav-btn" id="nav_pc" onclick="selectHub('pc')">工作电脑</button>
-      <button class="nav-btn" id="nav_store" onclick="selectHub('store')">在营单店</button>
-      <button class="nav-btn" id="nav_vault" onclick="selectHub('vault')">实库图谱</button>
+      <button class="nav-btn active" id="nav_func" onclick="selectHub('func')">业务引擎</button>
+      <button class="nav-btn" id="nav_core" onclick="selectHub('core')">决策中枢</button>
+      <button class="nav-btn" id="nav_pc" onclick="selectHub('pc')">算力节点</button>
+      <button class="nav-btn" id="nav_store" onclick="selectHub('store')">业务单元</button>
+      <button class="nav-btn" id="nav_vault" onclick="selectHub('vault')">记忆图谱</button>
     </div>
 
     <div class="tb-right">
-      <button class="pill-btn live-on" id="btnLive" class="pill-btn live-on" onclick="setMode('live')">实盘 LIVE</button>
+      <button class="pill-btn live-on" id="btnLive" onclick="setMode('live')">实盘 LIVE</button>
       <button class="pill-btn" id="btnDemo" onclick="setMode('demo')">演示 DEMO</button>
       <button class="pill-btn active" id="btnAuto" onclick="toggleAuto()">自动巡航</button>
-      <span class="pill-btn live-on">TV 4K · v8</span>
+      <span class="pill-btn live-on">SECOND BRAIN · v11</span>
     </div>
   </header>
 
@@ -428,8 +428,8 @@
           <canvas id="orbCanvas" width="328" height="328"></canvas>
         </div>
         <div class="orb-caption">
-          <div class="oc-title">NEURAL CORE</div>
-          <div class="oc-sub" id="orbSub">120 节点全链路串联</div>
+          <div class="oc-title">SECOND BRAIN ·</div>
+          <div class="oc-sub" id="orbSub">226 节点实时串联</div>
         </div>
       </div>
 
@@ -438,8 +438,8 @@
 
       <div class="col-nodes">
         <div class="list-head">
-          <span class="lh-title" id="listTitle">功能神经簇 · 12 项</span>
-          <span style="font-size:10.5px;color:#8ea4c4;font-family:Consolas,monospace">全链路音画同步</span>
+          <span class="lh-title" id="listTitle">业务引擎 · 12 项</span>
+          <span style="font-size:10.5px;color:#8ea4c4;font-family:Consolas,monospace">全链路实时协同</span>
         </div>
         <div class="node-list" id="nodeList"></div>
       </div>
@@ -447,11 +447,11 @@
       <div class="col-detail">
         <div class="detail-panel">
           <div class="dp-meta">
-            <span id="dpCat">功能神经簇 · 实时联动节点</span>
+            <span id="dpCat">业务引擎 · 实时联动节点</span>
             <span class="dp-badge" id="dpBadge">运行中</span>
           </div>
-          <div class="dp-title" id="dpTitle">紫鸟</div>
-          <div class="dp-desc" id="dpDesc">单店独立环境 0 弹窗直采前端搜索结果、品牌词与广告 CPC，严格保障 0 串店。</div>
+          <div class="dp-title" id="dpTitle">全域感知</div>
+          <div class="dp-desc" id="dpDesc">多源实时业务数据安全直采引擎，独立隔离环境保障零交叉污染。</div>
 
           <div class="dp-chain-box">
             <div class="dp-chain-lbl">上下游串联节点（实时协同）</div>
@@ -493,12 +493,12 @@
 
   <footer class="botbar">
     <div class="bb-l">
-      <span>资产：法则 <b id="stRules">12</b> · 知识 <b id="stKnow">26</b> · 技能 <b id="stSkills">9</b> · 复盘 <b id="stDec">11</b> · 竞品 <b id="stComp">6</b></span>
-      <span>图谱 <b id="stGraph" style="color:#67e8f9">135 / 615</b></span>
+      <span>资产：法则 <b id="stRules">12</b> · 知识 <b id="stKnow">26</b> · 技能 <b id="stSkills">9</b> · 复盘 <b id="stDec">15</b> · 竞品 <b id="stComp">67</b></span>
+      <span>图谱 <b id="stGraph" style="color:#67e8f9">202 / 720</b></span>
     </div>
     <div class="bb-r">
       <button class="audio-btn" id="btnAudio" onclick="toggleAudio()">🔊 星际律动 96BPM</button>
-      <span id="liveSyncBadge" style="color:#34d399">● LIVE · v10</span>
+      <span id="liveSyncBadge" style="color:#34d399">● LIVE · v11</span>
       <span>FPS <b id="fpsNum">60</b></span>
     </div>
   </footer>
@@ -508,58 +508,46 @@
   <script>
     (function () {
       var HIDDEN_STORES = {};
-      var STATUS_CN = { working: '运行中', idle: '待命', alert: '警告', offline: '离线' };
+      var STATUS_CN = { working: '运行中', idle: '待命', alert: '警告', offline: '热备' };
 
       var CORE_ITEMS = [
-        { id: 'LLM_CORE',   title: '智能大脑',     sub: 'Antigravity L2 · 自由策略中枢', status: 'working', tag: '核心', color: '#d8b4fe', desc: '突破固定脚本限制，结合现实库存、账本与竞品约束构思高胜率运营破局方案。', links: ['数据校准', 'SABC词库', '运营方案', '运营方案验证'] },
-        { id: 'LLM_RED',    title: '运营方案验证', sub: 'SKILL-07 · 多维自检反证引擎',   status: 'working', tag: '校验', color: '#f472b6', desc: '从盲区、非一刀切、反证、可逆、现实五维严格拷打每一份方案，不通过禁止落地。', links: ['智能大脑', '多维参考', '广告流量', 'DEC进化'] },
-        { id: 'LLM_VISION', title: '多维视角',     sub: '视觉合规审图 × 痛点转译大脑',   status: 'working', tag: '视觉', color: '#f5d595', desc: '锁定纯白底主图合规红线，将压缩沙发 48-72h 回弹痛点转译为高转化辅图与短视频。', links: ['视觉', '周曲线', 'PC-03', 'STORE-02'] },
-        { id: 'LLM_RUFUS',  title: 'MOC',          sub: '图谱枢纽 × COSMO/Rufus 语义',   status: 'working', tag: '枢纽', color: '#67e8f9', desc: '串联全库知识图谱与对话导购意图，构建场景-证据-利益五点与 8 条预埋 QA 喂料。', links: ['竞品雷达', '卖家精灵', '紫鸟', 'SABC词库'] }
+        { id: 'CORE_STRAT',  title: '策略引擎', sub: '自主推演 · 全域商业策略中枢',   status: 'working', tag: '核心', color: '#d8b4fe', desc: '融合真实库存、毛利模型与市场格局，自主推演高胜率全类目增长方案。', links: ['数据校准', '流量词库', '策略编排', '风控验证'] },
+        { id: 'CORE_AUDIT',  title: '风控验证', sub: '红蓝对抗 · 多维决策自检引擎',   status: 'working', tag: '校验', color: '#f472b6', desc: '从盲区、风险、反证、可逆性与资源边界五维严格拷打决策，未达标自动拦截。', links: ['策略引擎', '多维审计', '投放矩阵', '自主进化'] },
+        { id: 'CORE_VISION', title: '视觉中枢', sub: '合规审图 × 高转化视觉转译',     status: 'working', tag: '视觉', color: '#f5d595', desc: '全类目严守平台视觉合规底线，将买家高频痛点自动转译为高转化视觉资产。', links: ['视觉工坊', '增长曲线', 'NODE-A3', 'UNIT-01'] },
+        { id: 'CORE_SEM',    title: '语义中枢', sub: '记忆图谱 × 新一代导购语义对齐', status: 'working', tag: '枢纽', color: '#67e8f9', desc: '实时联动全域记忆图谱与对话导购意图，持续提升自然搜索与智能推荐权重。', links: ['竞品监测', '市场洞察', '全域感知', '流量词库'] }
       ];
 
       var FUNC_ITEMS = [
-        { id: 'FN_ZINIAO', title: '紫鸟',     sub: '本地直采 SERP / SQP / 广告数据', status: 'working', tag: '采集', color: '#38bdf8', desc: '单店独立环境 0 弹窗直采前端搜索结果、品牌词与广告 CPC，严格保障 0 串店。', links: ['PC-01', 'STORE-02', '数据校准', 'MOC'] },
-        { id: 'FN_MCP',    title: '卖家精灵', sub: 'MCP 5+2+1 竞品与 90 天趋势',     status: 'working', tag: 'MCP',  color: '#38bdf8', desc: '通过卖家精灵 MCP 实时拉取竞品月销、价格带与关键词反查，补齐后台视野盲区。', links: ['PC-02', '竞品雷达', 'SABC词库', 'MOC'] },
-        { id: 'FN_CLEAN',  title: '数据校准', sub: 'PB-011 98%-102% 完整率硬校验',   status: 'working', tag: '门禁', color: '#38bdf8', desc: '自动校验单店报表完整率与多父体双轨转化率，数据缺口超限直接阻断决策。', links: ['紫鸟', '智能大脑', 'PC-01', '多维参考'] },
-        { id: 'FN_SCOUT',  title: '竞品雷达', sub: '14 天保质期 · 降价/断货预警',     status: 'working', tag: '雷达', color: '#e8c27a', desc: '监控核心竞品降价、掉星、断货与评论痛点突变，过期情报自动触发复查。', links: ['卖家精灵', 'SABC词库', 'MOC', '运营方案'] },
-        { id: 'FN_SABC',   title: 'SABC词库', sub: 'PB-001 / PB-008 四层词库与禁否词', status: 'working', tag: '词库', color: '#e8c27a', desc: '构建 S/A/B/C 四层精准词库，聚焦 B 级高转化痛点长尾，严守纯精准禁否词红线。', links: ['竞品雷达', '广告流量', '智能大脑', 'STORE-01'] },
-        { id: 'FN_BULK',   title: '广告流量', sub: 'Bulk 2.0 1-1-1-1 流量结构表',     status: 'working', tag: '流量', color: '#e8c27a', desc: '按 1-1-1-1 架构生成默认 paused 广告上传草稿，严控预算上限与 TACOS 盈亏线。', links: ['SABC词库', '运营方案验证', 'STORE-02', 'STORE-01'] },
-        { id: 'FN_VISUAL', title: '视觉',     sub: '主图纯白底 + 15s 回弹短视频工单', status: 'working', tag: '出图', color: '#e8c27a', desc: '输出 ComfyUI 沙发视觉链路工单，确保产品结构不形变、比例真实、卖点直击痛点。', links: ['多维视角', 'PC-03', 'STORE-03', 'STORE-02'] },
-        { id: 'FN_TREND',  title: '周曲线',   sub: '单店会话 / 订单 / CVR 斜率监测',  status: 'working', tag: '曲线', color: '#818cf8', desc: '追踪每周会话、自然单与广告单趋势斜率，定位流量瓶颈或转化异常。', links: ['多维视角', '视觉', '运营方案', 'STORE-03'] },
-        { id: 'FN_RACE',   title: '运营方案', sub: '利润防守 / 排名推升 / COSMO 择优', status: 'working', tag: '方案', color: '#818cf8', desc: '针对单店真实库存与毛利，多策略横向对比择优，拒绝拍脑袋一刀切动作。', links: ['智能大脑', '周曲线', 'DEC进化', '运营方案验证'] },
-        { id: 'FN_DEC',    title: 'DEC进化',  sub: 'T+7 / T+14 / T+30 单变量复盘',    status: 'idle',    tag: '复盘', color: '#818cf8', desc: '登记每次核心动作的预期假设，到期回填结果，证伪即自动反哺修正知识库规则。', links: ['运营方案', '运营方案验证', '多维参考', '警告'] },
-        { id: 'FN_AUDIT',  title: '多维参考', sub: 'PASS / COND / BLOCK 上桌门禁',    status: 'working', tag: '审计', color: '#34d399', desc: '串联规则、知识卡与历史复盘提供多维交叉参考，未达标方案一律标红拦截。', links: ['运营方案验证', '物流', '警告', 'STORE_04'] },
-        { id: 'FN_GUARD',  title: '物流',     sub: '美仓 FBM · EDD 2-6天 / ODR<1%',   status: 'working', tag: '护栏', color: '#34d399', desc: '守护美仓海外仓直发截单、TB117/CPC 合规、退货残值止损与账号 ODR<1% 红线。', links: ['多维参考', '紫鸟', 'PC-01', 'STORE-02', '警告'] }
+        { id: 'FN_SENSE',  title: '全域感知', sub: '多源实时数据安全直采通道',       status: 'working', tag: '感知', color: '#38bdf8', desc: '在独立隔离环境中实时汇聚搜索排名、流量词效与核心经营指标，保障零交叉。', links: ['NODE-A1', 'UNIT-01', '数据校准', '语义中枢'] },
+        { id: 'FN_MARKET', title: '市场洞察', sub: '全类目容量 · 价格带与趋势追踪',   status: 'working', tag: '洞察', color: '#38bdf8', desc: '全天候监测细分赛道容量、价格带分布与中长期趋势变化，消除市场视野盲区。', links: ['NODE-A2', '竞品监测', '流量词库', '语义中枢'] },
+        { id: 'FN_CLEAN',  title: '数据校准', sub: '全链路完整性硬校验与异常拦截',   status: 'working', tag: '门禁', color: '#38bdf8', desc: '自动校验多维报表完整率与口径一致性，异常或缺失数据直接阻断决策链。', links: ['全域感知', '策略引擎', 'NODE-A1', '多维审计'] },
+        { id: 'FN_SCOUT',  title: '竞品监测', sub: '头部榜单异动 · 价格与库存雷达',   status: 'working', tag: '监测', color: '#e8c27a', desc: '每日自动监测头部竞品价格波动、缺货窗口、评分下滑与销量异动并实时预警。', links: ['市场洞察', '流量词库', '语义中枢', '策略编排'] },
+        { id: 'FN_KW',     title: '流量词库', sub: '多层精准流量词与高转化意图分层', status: 'working', tag: '词库', color: '#e8c27a', desc: '动态维护全类目分层精准词库，聚焦高转化意图长尾词，保护核心流量入口。', links: ['竞品监测', '投放矩阵', '策略引擎', 'UNIT-02'] },
+        { id: 'FN_ADS',    title: '投放矩阵', sub: '标准化流量结构与盈亏护栏引擎',   status: 'working', tag: '投放', color: '#e8c27a', desc: '自动化生成结构化流量编排方案，严格锁定预算上限与投产盈亏红线。', links: ['流量词库', '风控验证', 'UNIT-01', 'UNIT-02'] },
+        { id: 'FN_VISUAL', title: '视觉工坊', sub: '合规主图 · 场景辅图与短视频链路', status: 'working', tag: '视觉', color: '#e8c27a', desc: '全类目批量视觉生产与自动质检，严控主体结构零形变与合规底线。', links: ['视觉中枢', 'NODE-A3', 'UNIT-01', '增长曲线'] },
+        { id: 'FN_TREND',  title: '增长曲线', sub: '会话 · 自然单与转化斜率监测',     status: 'working', tag: '曲线', color: '#818cf8', desc: '持续追踪各业务单元会话量、自然成交与转化斜率，秒级定位增长瓶颈。', links: ['视觉中枢', '视觉工坊', '策略编排', 'UNIT-01'] },
+        { id: 'FN_PLAN',   title: '策略编排', sub: '利润防守 · 排名推升多方案择优',   status: 'working', tag: '编排', color: '#818cf8', desc: '结合实时库存与资金结构进行多路径策略横向择优，杜绝一刀切式粗放决策。', links: ['策略引擎', '增长曲线', '自主进化', '风控验证'] },
+        { id: 'FN_EVOLVE', title: '自主进化', sub: '周期假设复盘与策略参数自迭代',   status: 'working', tag: '进化', color: '#818cf8', desc: '登记关键动作预期假设并按周期自动回溯实盘结果，有效固化、证伪即迭代。', links: ['策略编排', '风控验证', '多维审计', '安全哨兵'] },
+        { id: 'FN_AUDIT',  title: '多维审计', sub: '三态门禁 · 未达标策略红灯拦截',   status: 'working', tag: '审计', color: '#34d399', desc: '联动法则库、知识矩阵与历史复盘执行多维交叉校验，保障每次执行可控可逆。', links: ['风控验证', '履约护栏', '安全哨兵', 'NODE-S0'] },
+        { id: 'FN_GUARD',  title: '履约护栏', sub: '全模式履约时效 · 合规与健康守护', status: 'working', tag: '护栏', color: '#34d399', desc: '全天候守护多仓履约时效、合规安全认证、退货止损与账户健康红线。', links: ['多维审计', '全域感知', 'NODE-A1', '安全哨兵'] }
       ];
 
       var MACHINE_META = {
-        'PC-01': { code: 'PC-01', title: 'PC-01 · 总部主控',   desc: '总部战略、数据校准、知识图谱与总账中枢', color: '#67e8f9', links: ['紫鸟', '数据校准', '物流', 'STORE-01', 'STORE-02'] },
-        'PC-02': { code: 'PC-02', title: 'PC-02 · 选品MCP节点', desc: '卖家精灵 MCP 竞品拆解与 SABC 词库采集', color: '#fbbf24', links: ['卖家精灵', '竞品雷达', 'SABC词库', 'MOC'] },
-        'PC-03': { code: 'PC-03', title: 'PC-03 · 视觉出图站',  desc: 'AIGC 视觉链路渲染 · 主辅图与短视频工单', color: '#34d399', links: ['视觉', '多维视角', '周曲线', 'STORE-01'] },
-        'PC-04': { code: '警告',  title: '警告 · 风控哨兵',     desc: 'ODR / 退货结案与实盘告警实时预警守护',   color: '#ff4d6d', links: ['多维参考', '物流', 'DEC进化', 'STORE-04'] }
+        'NODE-A1': { code: 'NODE-A1', title: 'NODE-A1 · 主控算力', desc: '全域战略调度、数据校准与核心记忆中枢', color: '#67e8f9', links: ['全域感知', '数据校准', '履约护栏', 'UNIT-01', 'UNIT-02'] },
+        'NODE-A2': { code: 'NODE-A2', title: 'NODE-A2 · 情报算力', desc: '全类目头部榜单监测与流量词矩阵采集',   color: '#fbbf24', links: ['市场洞察', '竞品监测', '流量词库', '语义中枢'] },
+        'NODE-A3': { code: 'NODE-A3', title: 'NODE-A3 · 视觉算力', desc: '多模态合规审图、视觉资产渲染与质检',   color: '#34d399', links: ['视觉工坊', '视觉中枢', '增长曲线', 'UNIT-01'] },
+        'NODE-S0': { code: '安全哨兵', title: 'NODE-S0 · 安全哨兵', desc: '账户健康、履约时效与异常风险实时预警',  color: '#ff4d6d', links: ['多维审计', '履约护栏', '自主进化', 'UNIT-01'] }
       };
 
       var LIVE_GIST_ID = '6a4c4ee3ef8489a840c5972e7c105841';
       var LIVE_GIST_API = 'https://api.github.com/gists/' + LIVE_GIST_ID;
       var LIVE_GIST_RAW = 'https://gist.githubusercontent.com/nelsonmaud75-beep/' + LIVE_GIST_ID + '/raw/live_state.json';
 
-      function getQueryParam(key) {
-        var q = window.location.search || '';
-        if (q.indexOf('?') === 0) q = q.slice(1);
-        var parts = q.split('&');
-        for (var i = 0; i < parts.length; i++) {
-          var kv = parts[i].split('=');
-          if (decodeURIComponent(kv[0] || '') === key) return decodeURIComponent(kv[1] || '');
-        }
-        return '';
-      }
-      var CUSTOM_HUB_URL = getQueryParam('hub');
-
-      var HUB_NAMES = { core: '智能大脑', pc: '工作电脑', func: '功能神经簇', store: '在营单店', vault: '实库图谱' };
+      var HUB_NAMES = { core: '决策中枢', pc: '算力节点', func: '业务引擎', store: '业务单元', vault: '记忆图谱' };
       var mode = 'live';
       var autoTour = true;
       var activeHub = 'func';
-      var activeItemId = 'FN_ZINIAO';
+      var activeItemId = 'FN_SENSE';
       var searchText = '';
       var liveState = null;
       var liveConnected = false;
@@ -569,19 +557,18 @@
       function getDemoState() {
         var ts = new Date().toTimeString().slice(0, 8);
         return {
-          lan_url: (liveState && liveState.lan_url) || 'LIVE-CLOUD-SYNC',
-          join_cmd_example: (liveState && liveState.join_cmd_example) || 'LIVE-SYNC-ACTIVE',
-          brain_stats: (liveState && liveState.brain_stats) || { rules: 12, knowledge: 26, skills: 9, decisions: 11, competitors: 6 },
-          biz_metrics: { health_rate_str: '99.4%', health_sub_str: '正在连接实时后台数据…', ahr: 200, violations: 0, odr_pct: 0, active_listings: 33, alert_count: 1 },
-          vault_graph: { nodes: [{"id": "v1", "label": "品类大脑总枢纽", "group": "hub", "degree": 40, "path": "核心图谱枢纽"}, {"id": "v2", "label": "Listing 全维度诊断", "group": "skill", "degree": 36, "path": "运营技能引擎"}, {"id": "v3", "label": "核心转化率计分法则", "group": "rule", "degree": 35, "path": "运营计分法则"}, {"id": "v4", "label": "2026 平台规则总纲", "group": "hub", "degree": 33, "path": "核心图谱枢纽"}], edges: [], node_count: 135, edge_count: 615 },
+          brand: 'SECOND BRAIN',
+          brain_stats: (liveState && liveState.brain_stats) || { rules: 12, knowledge: 26, skills: 9, decisions: 15, competitors: 67 },
+          biz_metrics: { health_rate_str: '99.4%', health_sub_str: '正在连接 SECOND BRAIN 实时遥测…', ahr: 200, violations: 0, odr_pct: 0, active_listings: 0, alert_count: 0 },
+          vault_graph: { nodes: [{"id": "M-01", "label": "全域调度枢纽 #01", "group": "hub", "degree": 40, "path": "核心中枢层"}, {"id": "M-02", "label": "封装能力单元 #01", "group": "skill", "degree": 36, "path": "算法执行层"}, {"id": "M-03", "label": "系统约束法则 #01", "group": "rule", "degree": 35, "path": "策略约束层"}, {"id": "M-04", "label": "安全合规红线 #01", "group": "redline", "degree": 29, "path": "风控护栏层"}], edges: [], node_count: 202, edge_count: 720 },
           machines: [
-            { machine_id: 'PC-01', status: 'idle',    current_task: '正在拉取实盘后台状态…', active_store: '', stores: [{ store_id: 'STORE-02', fulfillment: 'fbm_us_warehouse' }] },
-            { machine_id: 'PC-02', status: 'offline', current_task: '等待运行心跳探针接入', active_store: '', stores: [] },
-            { machine_id: 'PC-03', status: 'offline', current_task: '等待接入心跳', active_store: '', stores: [{ store_id: 'STORE-01', fulfillment: 'standard' }] },
-            { machine_id: 'PC-04', status: 'alert',   current_task: '正在读取实盘健康告警…', active_store: '', stores: [] }
+            { machine_id: 'NODE-A1', status: 'working', current_task: '主控中枢在线待命 · 实时遥测通道正常', active_store: '', stores: [{ store_id: 'UNIT-02', fulfillment: 'isolated_unit' }] },
+            { machine_id: 'NODE-A2', status: 'idle',    current_task: '市场情报引擎待命 · 随时响应调度',     active_store: '', stores: [] },
+            { machine_id: 'NODE-A3', status: 'idle',    current_task: '视觉推理引擎待命 · 随时响应调度',     active_store: '', stores: [{ store_id: 'UNIT-01', fulfillment: 'isolated_unit' }] },
+            { machine_id: 'NODE-S0', status: 'working', current_task: '全链路风控哨兵实时守护中',           active_store: '', stores: [] }
           ],
           events: [
-            { ts: ts, machine_id: '智能大脑', level: 'working', text: '正在拉取本机实时后台遥测数据包…' }
+            { ts: ts, machine_id: '决策中枢', level: 'working', text: '正在接入 SECOND BRAIN 实时遥测流…' }
           ]
         };
       }
@@ -609,14 +596,13 @@
             var mm = MACHINE_META[m.machine_id] || { code: m.machine_id };
             (m.stores || []).forEach(function (s) {
               if (HIDDEN_STORES[s.store_id]) return;
-              var isFbm = s.fulfillment === 'fbm_us_warehouse';
               out.push({
-                id: m.machine_id + '::' + s.store_id, title: s.store_id.replace('_US', ''),
-                sub: mm.code + ' 专属隔离 · ' + (isFbm ? '美仓物流 · 0 串店' : '独立单店'),
+                id: m.machine_id + '::' + s.store_id, title: s.store_id,
+                sub: mm.code + ' 专属沙箱 · 独立隔离 · 零交叉',
                 status: m.status === 'offline' ? 'offline' : (m.active_store === s.store_id ? 'working' : 'idle'),
-                tag: isFbm ? '物流' : '单店', color: '#f5d595',
-                desc: s.store_id + ' 独立隔离工作区，归属 ' + mm.code + '，禁止跨店共享数据与环境。',
-                links: [mm.code, '物流', '广告流量', '紫鸟']
+                tag: '隔离', color: '#f5d595',
+                desc: s.store_id + ' 独立加密业务单元，归属 ' + mm.code + ' 调度，数据与执行环境严格物理隔离。',
+                links: [mm.code, '履约护栏', '投放矩阵', '全域感知']
               });
             });
           });
@@ -624,13 +610,13 @@
         }
         var vg = st.vault_graph || { nodes: [] };
         var gcol = { hub: '#a855f7', rule: '#22c55e', skill: '#38bdf8', knowledge: '#e8c27a', redline: '#ff4d6d', plan: '#818cf8', competitor: '#fb923c', decision: '#f472b6', store_doc: '#94a3b8' };
-        var gname = { hub: '枢纽', rule: '法则', skill: '技能', knowledge: '知识卡', redline: '红线', plan: '方案', competitor: '竞品', decision: '复盘', store_doc: '单店' };
+        var gname = { hub: '枢纽', rule: '法则', skill: '技能', knowledge: '知识', redline: '红线', plan: '策略', competitor: '监测', decision: '进化', store_doc: '单元' };
         return (vg.nodes || []).map(function (n) {
           return {
-            id: 'V::' + n.id, title: n.label, sub: (gname[n.group] || '文档') + ' · ' + n.path,
+            id: 'V::' + n.id, title: n.label, sub: (gname[n.group] || '记忆') + ' · ' + n.path,
             status: 'working', tag: n.degree + ' 边', color: gcol[n.group] || '#64748b',
-            desc: '真实 Obsidian 第二大脑节点（路径：' + n.path + '），当前共串联 ' + n.degree + ' 条知识双向引用边。',
-            links: ['MOC', '智能大脑', '多维参考', (gname[n.group] || '知识') + '簇']
+            desc: 'SECOND BRAIN 核心记忆节点（层级：' + n.path + '），当前共串联 ' + n.degree + ' 条知识关联权重边。',
+            links: ['语义中枢', '策略引擎', '多维审计', (gname[n.group] || '记忆') + '簇']
           };
         });
       }
@@ -658,7 +644,7 @@
           if (currentItemsCache[k].id === activeItemId) { sel = currentItemsCache[k]; break; }
         }
         if (sel) {
-          document.getElementById('dpCat').textContent = (HUB_NAMES[activeHub] || '功能神经簇') + ' · 实时联动节点';
+          document.getElementById('dpCat').textContent = (HUB_NAMES[activeHub] || '业务引擎') + ' · 实时联动节点';
           var badge = document.getElementById('dpBadge');
           badge.textContent = STATUS_CN[sel.status] || '在线';
           badge.className = 'dp-badge' + (sel.status === 'alert' ? ' alert' : '');
@@ -697,14 +683,14 @@
           fmEl.textContent = '● LIVE ' + shm;
           fmEl.style.color = '#34d399';
           if (lbEl) {
-            lbEl.textContent = '● LIVE ' + shm + ' · v10';
+            lbEl.textContent = '● LIVE ' + shm + ' · v11';
             lbEl.style.color = '#34d399';
           }
         } else if (mode === 'live') {
           fmEl.textContent = 'SYNCING…';
           fmEl.style.color = '#f5b963';
           if (lbEl) {
-            lbEl.textContent = '◌ 同步中 · v10';
+            lbEl.textContent = '◌ 同步中 · v11';
             lbEl.style.color = '#f5b963';
           }
         } else {
@@ -712,20 +698,20 @@
           fmEl.style.color = '#f5b963';
         }
 
-        var bs = st.brain_stats || { rules: 12, knowledge: 26, skills: 9, decisions: 11, competitors: 6 };
+        var bs = st.brain_stats || { rules: 12, knowledge: 26, skills: 9, decisions: 15, competitors: 67 };
         document.getElementById('stRules').textContent = bs.rules;
         document.getElementById('stKnow').textContent = bs.knowledge;
         document.getElementById('stSkills').textContent = bs.skills;
         document.getElementById('stDec').textContent = bs.decisions;
         var stComp = document.getElementById('stComp');
-        if (stComp) stComp.textContent = bs.competitors != null ? bs.competitors : 6;
+        if (stComp) stComp.textContent = bs.competitors != null ? bs.competitors : 67;
 
         var hubs = [
-          { key: 'core',  num: 4,             name: '智能大脑',   desc: '核心策略 × 方案验证 × MOC', color: '#c084fc' },
-          { key: 'pc',    num: pcs.length,    name: '工作电脑',   desc: 'PC-01..03 + 警告哨兵',     color: '#67e8f9' },
-          { key: 'func',  num: 12,            name: '功能神经簇', desc: '采集 · 词库 · 流量 · 视觉 · 物流', color: '#f5b963' },
-          { key: 'store', num: stores.length, name: '在营单店',   desc: '美仓物流独立隔离 · 0 串店', color: '#34d399' },
-          { key: 'vault', num: vCount,        name: '实库图谱',   desc: eCount + ' 条真实关联边',    color: '#818cf8' }
+          { key: 'core',  num: 4,             name: '决策中枢', desc: '策略 · 验证 · 视觉 · 语义协同', color: '#c084fc' },
+          { key: 'pc',    num: pcs.length,    name: '算力节点', desc: '分布式算力集群 + 安全哨兵',     color: '#67e8f9' },
+          { key: 'func',  num: 12,            name: '业务引擎', desc: '感知 · 洞察 · 投放 · 视觉 · 护栏', color: '#f5b963' },
+          { key: 'store', num: stores.length, name: '业务单元', desc: '独立加密沙箱 · 零交叉隔离',     color: '#34d399' },
+          { key: 'vault', num: vCount,        name: '记忆图谱', desc: eCount + ' 条知识关联权重边',    color: '#818cf8' }
         ];
         document.getElementById('hubList').innerHTML = hubs.map(function (h) {
           return '<div class="hub-card ' + (h.key === activeHub ? 'active' : '') + '" id="hub_' + h.key + '" onclick="selectHub(\'' + h.key + '\')">' +
@@ -750,7 +736,7 @@
         if (!displayItems.some(function (x) { return x.id === activeItemId; }) && displayItems.length) {
           activeItemId = displayItems[0].id;
         }
-        document.getElementById('listTitle').textContent = (HUB_NAMES[activeHub] || '功能神经簇') + ' · ' + visible.length + ' 项';
+        document.getElementById('listTitle').textContent = (HUB_NAMES[activeHub] || '业务引擎') + ' · ' + visible.length + ' 项';
 
         document.getElementById('nodeList').innerHTML = displayItems.map(function (it, idx) {
           var tCls = it.status === 'alert' ? 'warn' : (it.status === 'working' ? 'ok' : 'gold');
@@ -765,7 +751,7 @@
 
         var evs = (st.events || []).slice(0, 7);
         document.getElementById('feedList').innerHTML = evs.map(function (e) {
-          var col = e.level === 'alert' ? '#ff4d6d' : (String(e.machine_id).indexOf('大脑') !== -1 ? '#c084fc' : '#67e8f9');
+          var col = e.level === 'alert' ? '#ff4d6d' : (String(e.machine_id).indexOf('中枢') !== -1 ? '#c084fc' : '#67e8f9');
           return '<div class="feed-row">' +
             '<div class="fr-l"><span class="fr-tag" style="color:' + col + '">' + e.machine_id + '</span><span class="fr-txt">' + e.text + '</span></div>' +
             '<span class="fr-ts">' + (e.ts || '') + '</span>' +
@@ -1237,19 +1223,12 @@
 
       function fetchLive() {
         var bust = '?_=' + Date.now();
-        if (CUSTOM_HUB_URL) {
-          var base = CUSTOM_HUB_URL.replace(/\/+$/, '');
-          xhrGetJson(base + '/api/state' + bust, applyLivePayload, function () {});
-          return;
-        }
-        // 主源：Secret Gist API（0 CDN 缓存，75 秒轮询永不触发限流）
         xhrGetJson(LIVE_GIST_API + bust, function (g) {
           try {
             var rawStr = g && g.files && g.files['live_state.json'] && g.files['live_state.json'].content;
             if (rawStr) applyLivePayload(JSON.parse(rawStr));
           } catch (e) {}
         }, function () {
-          // 备源：Gist Raw CDN 无感降级
           xhrGetJson(LIVE_GIST_RAW + bust, applyLivePayload, function () {});
         });
       }
@@ -1267,9 +1246,8 @@
 
       initSparkBars();
       renderAll();
-      // 启动即拉取第一包实盘真数据，并按周期自动实时同步！
       fetchLive();
-      setInterval(fetchLive, CUSTOM_HUB_URL ? 4000 : 75000);
+      setInterval(fetchLive, 75000);
       tryUnlockAudio();
       updateAudioBtn();
       setInterval(stepSequencer, 156); // 96 BPM crisp 16th-note sci-fi rhythm!
