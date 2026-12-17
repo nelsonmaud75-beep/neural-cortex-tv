@@ -2,13 +2,13 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>万幕成川 Eurhoic · 4K 全官网全景幻灯片</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: #0f131a;
+      background: #ffffff;
       color: #111827;
       font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -16,276 +16,236 @@
       user-select: none;
     }
 
-    /* 16:9 矢量无损缩放舞台：文字在 1080p/4K 电视上始终按原生矢量分辨率锐利渲染 */
+    /* 100% 流式 vw/vh 矢量舞台：在 960x540(DPR2) / 1280x720 / 1920x1080 / 4K 电视上严丝合缝零裁剪且刀锋级清晰 */
     .stage-frame {
-      position: absolute;
-      left: 50%; top: 50%;
-      width: 1280px; height: 720px;
-      transform-origin: center center;
+      position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+      width: 100%; height: 100%;
       background: #ffffff;
       overflow: hidden;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
     }
 
     /* 顶部统一官方风格导航栏 */
     .topbar {
-      position: absolute; left: 0; top: 0; right: 0; height: 60px;
-      padding: 0 40px; z-index: 30;
+      position: absolute; left: 0; top: 0; right: 0; height: 8vh;
+      padding: 0 3vw; z-index: 30;
       display: flex; align-items: center; justify-content: space-between;
       background: #ffffff;
       border-bottom: 1px solid #e5e7eb;
-      transition: background 0.5s ease, border-color 0.5s ease;
+      white-space: nowrap;
     }
     .topbar.dark {
       background: #11141b;
       border-bottom-color: rgba(255, 255, 255, 0.10);
     }
-    .tb-brand {
-      display: flex; align-items: center;
-    }
-    .tb-brand img {
-      height: 24px; width: auto; margin-right: 10px; display: block;
-    }
-    .tb-brand-name {
-      font-size: 18px; font-weight: 700; color: #111827; letter-spacing: 0.4px;
-    }
-    .tb-brand-sep {
-      margin: 0 8px; color: #cbd5e1; font-size: 14px;
-    }
-    .tb-brand-cn {
-      font-size: 14px; font-weight: 600; color: #475569;
-    }
+    .tb-brand { display: flex; align-items: center; }
+    .tb-brand img { height: 3.1vh; width: auto; margin-right: 0.7vw; display: block; }
+    .tb-brand-name { font-size: 1.4vw; font-weight: 800; color: #111827; letter-spacing: 0.3px; }
+    .tb-brand-sep { margin: 0 0.6vw; color: #cbd5e1; font-size: 1.1vw; }
+    .tb-brand-cn { font-size: 1.1vw; font-weight: 600; color: #475569; }
     .topbar.dark .tb-brand-name { color: #f8fafc; }
     .topbar.dark .tb-brand-cn { color: #94a3b8; }
 
-    .tb-sections {
-      display: flex; align-items: center;
-    }
+    .tb-sections { display: flex; align-items: center; }
     .sec-tab {
-      font-size: 12.5px; font-weight: 600; color: #64748b;
-      padding: 5px 12px; border-radius: 999px; margin: 0 3px;
+      font-size: 0.96vw; font-weight: 600; color: #64748b;
+      padding: 0.65vh 0.95vw; border-radius: 999px; margin: 0 0.2vw;
       cursor: pointer;
     }
-    .sec-tab.on {
-      background: #111827; color: #ffffff;
-    }
+    .sec-tab.on { background: #111827; color: #ffffff; }
     .topbar.dark .sec-tab { color: #94a3b8; }
     .topbar.dark .sec-tab.on { background: #14b8a6; color: #042f2e; }
 
-    .tb-right {
-      display: flex; align-items: center;
-    }
+    .tb-right { display: flex; align-items: center; }
     .tb-url {
-      font-family: Consolas, monospace; font-size: 12px; font-weight: 600;
+      font-family: Consolas, monospace; font-size: 0.92vw; font-weight: 600;
       color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4;
-      padding: 4px 11px; border-radius: 999px; margin-right: 10px;
+      padding: 0.5vh 0.9vw; border-radius: 999px; margin-right: 0.8vw;
     }
     .topbar.dark .tb-url {
       color: #5eead4; background: rgba(20, 184, 166, 0.14); border-color: rgba(94, 234, 212, 0.35);
     }
-    .tb-page {
-      font-family: Consolas, monospace; font-size: 13px; font-weight: 700; color: #111827;
-    }
+    .tb-page { font-family: Consolas, monospace; font-size: 1.02vw; font-weight: 700; color: #111827; }
     .topbar.dark .tb-page { color: #f8fafc; }
 
-    /* 幻灯片容器 */
+    /* 幻灯片主体区 */
     .slides-wrap {
-      position: absolute; left: 0; top: 60px; right: 0; bottom: 38px;
+      position: absolute; left: 0; top: 8vh; right: 0; bottom: 5.4vh;
       overflow: hidden;
     }
     .slide {
       position: absolute; left: 0; top: 0; width: 100%; height: 100%;
-      padding: 30px 44px 22px 44px;
+      padding: 2.8vh 3.2vw 2vh 3.2vw;
       opacity: 0; pointer-events: none;
-      transition: opacity 0.65s ease;
+      transition: opacity 0.6s ease;
       background: #ffffff;
       display: flex; flex-direction: column;
+      overflow: hidden;
     }
-    .slide.active {
-      opacity: 1; pointer-events: auto; z-index: 5;
-    }
-    .slide.dark-slide {
-      background: #11141b; color: #f8fafc;
-    }
+    .slide.active { opacity: 1; pointer-events: auto; z-index: 5; }
+    .slide.dark-slide { background: #11141b; color: #f8fafc; }
 
-    /* 通用排版原子 */
+    /* 矢量排版字级（全 vw，任何分辨率严格同比例） */
     .kicker {
-      font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px;
-      color: #0f766e; text-transform: uppercase; margin-bottom: 8px;
+      font-size: 0.96vw; font-weight: 700; letter-spacing: 1px;
+      color: #0f766e; text-transform: uppercase; margin-bottom: 0.8vh;
     }
     .dark-slide .kicker { color: #2dd4bf; }
     .h1-hero {
-      font-size: 46px; font-weight: 800; line-height: 1.18; color: #0f172a;
-      letter-spacing: -0.5px;
+      font-size: 3.3vw; font-weight: 800; line-height: 1.2; color: #0f172a;
+      letter-spacing: -0.3px;
     }
     .h2-title {
-      font-size: 32px; font-weight: 800; line-height: 1.24; color: #0f172a;
-      margin-bottom: 8px;
+      font-size: 2.25vw; font-weight: 800; line-height: 1.24; color: #0f172a;
+      margin-bottom: 0.9vh;
     }
     .dark-slide .h2-title { color: #ffffff; }
-    .lead-txt {
-      font-size: 15.5px; line-height: 1.62; color: #475569;
-    }
+    .lead-txt { font-size: 1.15vw; line-height: 1.56; color: #475569; }
     .dark-slide .lead-txt { color: #cbd5e1; }
-
     .accent-teal { color: #0f766e; }
     .dark-slide .accent-teal { color: #2dd4bf; }
 
-    /* 卡片原子 */
+    /* 卡片与网格 */
     .card {
-      background: #f8f7f4;
-      border: 1px solid #e7e5e0;
-      border-radius: 14px;
-      padding: 18px 20px;
+      background: #f8f7f4; border: 1px solid #e7e5e0;
+      border-radius: 1vw; padding: 1.8vh 1.4vw;
     }
     .card-white {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 18px 20px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      background: #ffffff; border: 1px solid #e2e8f0;
+      border-radius: 1vw; padding: 1.8vh 1.4vw;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
     .card-dark {
-      background: #191e29;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      border-radius: 14px;
-      padding: 16px 18px;
+      background: #191e29; border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 1vw; padding: 1.8vh 1.4vw;
     }
 
     .row { display: flex; }
     .col { display: flex; flex-direction: column; }
     .sp-between { justify-content: space-between; }
-    .ai-center { align-items: center; }
+    .grid3 { display: flex; justify-content: space-between; }
+    .grid3 > div { width: 32.1%; }
+    .grid2 { display: flex; justify-content: space-between; }
+    .grid2 > div { width: 48.8%; }
 
-    /* 产品详情页左右双栏布局 */
+    /* 产品详情页左右双栏 */
     .prod-split {
-      display: flex; flex: 1; margin-top: 12px; min-height: 0;
+      display: flex; flex: 1; margin-top: 1.4vh; min-height: 0;
     }
     .prod-left {
-      width: 55%; padding-right: 26px;
+      width: 55.5%; padding-right: 2vw;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .prod-right {
-      width: 45%;
+      width: 44.5%;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .hero-img-box {
-      width: 100%; height: 332px; border-radius: 16px; overflow: hidden;
+      width: 100%; height: 47vh; border-radius: 1.1vw; overflow: hidden;
       border: 1px solid #e2e8f0; background: #0f172a;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
     }
-    .hero-img-box img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-    .feat-list { list-style: none; margin-top: 10px; }
+    .hero-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .feat-list { list-style: none; margin-top: 1.2vh; }
     .feat-item {
       display: flex; align-items: flex-start;
-      padding: 10px 14px; margin-bottom: 9px;
-      background: #f8f7f4; border: 1px solid #ebe8e1; border-radius: 10px;
+      padding: 1.1vh 1vw; margin-bottom: 1vh;
+      background: #f8f7f4; border: 1px solid #ebe8e1; border-radius: 0.75vw;
     }
     .feat-num {
-      font-family: Consolas, monospace; font-size: 12px; font-weight: 700;
-      color: #0f766e; background: #ccfbf1; border-radius: 6px;
-      padding: 3px 7px; margin-right: 11px; flex-shrink: 0; margin-top: 1px;
+      font-family: Consolas, monospace; font-size: 0.9vw; font-weight: 700;
+      color: #0f766e; background: #ccfbf1; border-radius: 0.45vw;
+      padding: 0.35vh 0.55vw; margin-right: 0.8vw; flex-shrink: 0; margin-top: 0.1vh;
     }
-    .feat-t { font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
-    .feat-d { font-size: 12.8px; color: #475569; line-height: 1.48; }
+    .feat-t { font-size: 1.1vw; font-weight: 700; color: #0f172a; margin-bottom: 0.25vh; }
+    .feat-d { font-size: 0.96vw; color: #475569; line-height: 1.45; }
 
-    /* 入口条卡片 */
+    /* 直达入口黑色卡片 */
     .entry-box {
-      padding: 12px 16px; border-radius: 12px;
+      padding: 1.4vh 1.2vw; border-radius: 0.9vw;
       background: #0f172a; color: #f8fafc;
       display: flex; align-items: center; justify-content: space-between;
     }
-    .entry-lbl { font-size: 11px; color: #5eead4; font-weight: 700; letter-spacing: 0.8px; margin-bottom: 3px; }
-    .entry-url { font-family: Consolas, monospace; font-size: 13.5px; font-weight: 700; color: #ffffff; }
-    .entry-sub { font-size: 11.5px; color: #94a3b8; margin-top: 3px; }
+    .entry-lbl { font-size: 0.82vw; color: #5eead4; font-weight: 700; letter-spacing: 0.6px; margin-bottom: 0.3vh; }
+    .entry-url { font-family: Consolas, monospace; font-size: 1.05vw; font-weight: 700; color: #ffffff; }
+    .entry-sub { font-size: 0.85vw; color: #94a3b8; margin-top: 0.35vh; }
     .qr-mini {
-      width: 68px; height: 68px; border-radius: 8px; background: #ffffff;
-      padding: 4px; flex-shrink: 0; margin-left: 12px;
+      width: 9.2vh; height: 9.2vh; border-radius: 0.6vw; background: #ffffff;
+      padding: 0.45vh; flex-shrink: 0; margin-left: 0.9vw;
     }
     .qr-mini img { width: 100%; height: 100%; display: block; }
 
-    /* 5 宫格产品入口卡（首页） */
-    .prod5-grid {
-      display: flex; justify-content: space-between; margin-top: 22px;
-    }
+    /* 首页 5 产品宫格 */
+    .prod5-grid { display: flex; justify-content: space-between; margin-top: 2.6vh; flex: 1; }
     .prod5-card {
       width: 19%; background: #f8f7f4; border: 1px solid #e5e2db;
-      border-radius: 14px; padding: 14px 14px;
+      border-radius: 1vw; padding: 1.6vh 1.1vw;
       display: flex; flex-direction: column; justify-content: space-between;
-      height: 186px;
     }
     .p5-tag {
-      font-size: 11px; font-weight: 700; color: #0f766e;
+      font-size: 0.82vw; font-weight: 700; color: #0f766e;
       background: #e6fffa; border: 1px solid #99f6e4;
-      padding: 2px 8px; border-radius: 999px; align-self: flex-start;
+      padding: 0.3vh 0.6vw; border-radius: 999px; align-self: flex-start;
     }
-    .p5-name { font-size: 18px; font-weight: 800; color: #0f172a; margin-top: 8px; }
-    .p5-desc { font-size: 12px; color: #475569; line-height: 1.45; margin-top: 4px; }
+    .p5-name { font-size: 1.38vw; font-weight: 800; color: #0f172a; margin-top: 1vh; }
+    .p5-desc { font-size: 0.92vw; color: #475569; line-height: 1.45; margin-top: 0.6vh; }
     .p5-url {
-      font-family: Consolas, monospace; font-size: 10.5px; font-weight: 700;
-      color: #0f766e; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-family: Consolas, monospace; font-size: 0.82vw; font-weight: 700;
+      color: #0f766e; margin-top: 0.8vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     /* 大数字 KPI 行 */
-    .kpi4-row { display: flex; justify-content: space-between; margin: 14px 0 16px 0; }
+    .kpi4-row { display: flex; justify-content: space-between; margin: 1.8vh 0 2vh 0; }
     .kpi4-box {
       width: 23.8%; background: #f8f7f4; border: 1px solid #e7e5e0;
-      border-top: 4px solid #0f766e; border-radius: 12px; padding: 14px 16px;
+      border-top: 0.45vh solid #0f766e; border-radius: 0.9vw; padding: 1.6vh 1.2vw;
     }
-    .kpi4-num { font-family: Consolas, monospace; font-size: 32px; font-weight: 800; color: #0f172a; line-height: 1.1; }
-    .kpi4-lbl { font-size: 13px; font-weight: 700; color: #0f766e; margin-top: 6px; }
-    .kpi4-sub { font-size: 11.5px; color: #64748b; margin-top: 3px; }
-
-    /* 三栏卡片 */
-    .grid3 { display: flex; justify-content: space-between; }
-    .col3 { width: 32%; }
-    .grid2 { display: flex; justify-content: space-between; }
-    .col2 { width: 48.8%; }
+    .kpi4-num { font-family: Consolas, monospace; font-size: 2.4vw; font-weight: 800; color: #0f172a; line-height: 1.1; }
+    .kpi4-lbl { font-size: 1.0vw; font-weight: 700; color: #0f766e; margin-top: 0.7vh; }
+    .kpi4-sub { font-size: 0.86vw; color: #64748b; margin-top: 0.35vh; }
 
     .badge-pill {
-      display: inline-block; font-size: 11.5px; font-weight: 700;
-      padding: 3px 10px; border-radius: 999px;
-      background: #111827; color: #ffffff; margin-right: 6px; margin-bottom: 6px;
+      display: inline-block; font-size: 0.88vw; font-weight: 700;
+      padding: 0.4vh 0.8vw; border-radius: 999px;
+      background: #111827; color: #ffffff; margin-right: 0.5vw;
     }
     .badge-soft {
-      display: inline-block; font-size: 11.5px; font-weight: 600;
-      padding: 3px 10px; border-radius: 999px;
+      display: inline-block; font-size: 0.88vw; font-weight: 600;
+      padding: 0.35vh 0.75vw; border-radius: 999px;
       background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4;
-      margin-right: 6px; margin-bottom: 6px;
+      margin-right: 0.5vw;
     }
 
     /* 底部常驻控制与进度栏 */
     .botbar {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 38px;
-      padding: 0 40px; z-index: 30;
+      position: absolute; left: 0; right: 0; bottom: 0; height: 5.4vh;
+      padding: 0 3vw; z-index: 30;
       display: flex; align-items: center; justify-content: space-between;
       background: #f8fafc; border-top: 1px solid #e2e8f0;
-      font-size: 12px; color: #475569;
+      font-size: 0.92vw; color: #475569; white-space: nowrap;
     }
     .botbar.dark {
       background: #0b0e14; border-top-color: rgba(255, 255, 255, 0.10); color: #94a3b8;
     }
     .bb-l { display: flex; align-items: center; }
     .play-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: #14b8a6;
-      margin-right: 8px; box-shadow: 0 0 8px #14b8a6;
+      width: 0.65vw; height: 0.65vw; border-radius: 50%; background: #14b8a6;
+      margin-right: 0.65vw; box-shadow: 0 0 8px #14b8a6;
     }
     .play-dot.paused { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
-    .bb-slide-title { font-weight: 700; color: #0f172a; margin-right: 14px; }
+    .bb-slide-title { font-weight: 700; color: #0f172a; margin-right: 1.1vw; }
     .botbar.dark .bb-slide-title { color: #f8fafc; }
     .bb-pips { display: flex; align-items: center; }
     .pip {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: #cbd5e1; margin-left: 6px; cursor: pointer;
+      width: 0.55vw; height: 0.55vw; border-radius: 50%;
+      background: #cbd5e1; margin-left: 0.45vw; cursor: pointer;
     }
     .botbar.dark .pip { background: rgba(255, 255, 255, 0.25); }
-    .pip.on { width: 22px; border-radius: 999px; background: #0f766e; }
+    .pip.on { width: 1.7vw; border-radius: 999px; background: #0f766e; }
     .botbar.dark .pip.on { background: #2dd4bf; }
 
     .prog-track {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 3.5px;
+      position: absolute; left: 0; right: 0; bottom: 0; height: 0.45vh;
       background: rgba(15, 23, 42, 0.08); z-index: 35;
     }
     .prog-bar {
@@ -322,29 +282,29 @@
       </div>
     </header>
 
-    <!-- 12 页 4K 纯矢量全官网幻灯片 -->
+    <!-- 12 页 4K 纯矢量流式全官网幻灯片 -->
     <main class="slides-wrap">
 
       <!-- P01: 品牌全景封面 -->
       <section class="slide active" data-sec="0" data-url="www.wmccai.com" data-title="万幕成川 Eurhoic · 全官网品牌全景">
-        <div class="row sp-between" style="margin-top: 8px;">
-          <div style="width: 72%;">
+        <div class="row sp-between" style="margin-top: 0.6vh;">
+          <div style="width: 73%;">
             <div class="kicker">SHENZHEN EURHOIC AI · 聚沙成塔，万幕成川</div>
             <div class="h1-hero">把前沿 AI，做成<br><span class="accent-teal">真正落地的企业数字员工与多模态产品矩阵</span></div>
-            <div class="lead-txt" style="margin-top: 16px; max-width: 820px;">
+            <div class="lead-txt" style="margin-top: 1.8vh; max-width: 64vw;">
               把好团队的判断力、创作力与出海经验沉淀为可复利运转的 AI 系统——以数字员工与自进化增长深耕 <b>2B 核心生产力</b>，以创作与实训底座赋能 <b>2G 政企与源头产业带</b>，也以定制绘本温暖 <b>2C 家庭日常</b>。
             </div>
-            <div style="margin-top: 16px;">
+            <div style="margin-top: 1.8vh;">
               <span class="badge-pill">2B · 企业数字员工与全球增长</span>
               <span class="badge-pill">2G · 政企 AI 育才与文旅赛事</span>
               <span class="badge-pill">2C · 家庭定制绘本与伴读生态</span>
             </div>
           </div>
-          <div style="width: 24%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-            <div class="card-white" style="text-align: center; padding: 16px 18px; width: 100%;">
-              <img src="wmccai_assets/qr_wmccai.png" alt="QR" style="width: 152px; height: 152px; display: block; margin: 0 auto;" />
-              <div style="font-size: 13.5px; font-weight: 800; color: #0f172a; margin-top: 10px;">扫码直达官方网站</div>
-              <div style="font-family: Consolas, monospace; font-size: 12px; color: #0f766e; font-weight: 700; margin-top: 3px;">www.wmccai.com</div>
+          <div style="width: 23%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="card-white" style="text-align: center; padding: 2vh 1.2vw; width: 100%;">
+              <img src="wmccai_assets/qr_wmccai.png" alt="QR" style="width: 21vh; height: 21vh; display: block; margin: 0 auto;" />
+              <div style="font-size: 1.05vw; font-weight: 800; color: #0f172a; margin-top: 1.1vh;">扫码直达官方网站</div>
+              <div style="font-family: Consolas, monospace; font-size: 0.92vw; color: #0f766e; font-weight: 700; margin-top: 0.35vh;">www.wmccai.com</div>
             </div>
           </div>
         </div>
@@ -427,7 +387,7 @@
               <div>
                 <div class="entry-lbl">官方产品与工作台入口</div>
                 <div class="entry-url">www.wmccai.com/app/sodalent</div>
-                <div class="entry-sub">工作台：/sodalent/workspace · 安全：/sodalent/security · 版本：/sodalent/pricing</div>
+                <div class="entry-sub">工作台：/sodalent/workspace · 安全：/sodalent/security</div>
               </div>
               <div class="qr-mini"><img src="wmccai_assets/qr_wmccai.png" alt="QR" /></div>
             </div>
@@ -450,15 +410,15 @@
                 </li>
                 <li class="feat-item">
                   <span class="feat-num">02</span>
-                  <div><div class="feat-t">6 步增长闭环与 Playbook 自动回写进化</div><div class="feat-d">精准触达 → 意图识别 → 节奏推进 → 高效转化 → 交付口碑 → 策略回写，把每次成交与异议沉淀为组织资产。</div></div>
+                  <div><div class="feat-t">6 步增长闭环与 Playbook 自动回写进化</div><div class="feat-d">触达 → 意图识别 → 节奏推进 → 高效转化 → 口碑交付 → 策略回写，沉淀组织级软件资产。</div></div>
                 </li>
                 <li class="feat-item">
                   <span class="feat-num">03</span>
-                  <div><div class="feat-t">四权分立 + 独立质检 AI 毫秒熔断</div><div class="feat-d">人类决策 → 主控编排 → 多智能体执行 → 独立质检 AI 前置校验报价红线与合规词库，越界即转人工。</div></div>
+                  <div><div class="feat-t">四权分立 + 独立质检 AI 毫秒熔断</div><div class="feat-d">人类决策 → 主控编排 → 多智能体执行 → 独立质检 AI 前置校验报价与合规词库，越界即转人工。</div></div>
                 </li>
                 <li class="feat-item">
                   <span class="feat-num">04</span>
-                  <div><div class="feat-t">90 天最小闭环验证 · 资产 100% 归属企业</div><div class="feat-d">隔离沙盒 1:1 对标测试上线，支持多模型路由与既有 CRM/ERP 集成，海内外数字席位全权归企业所有。</div></div>
+                  <div><div class="feat-t">90 天最小闭环验证 · 资产 100% 归属企业</div><div class="feat-d">隔离沙盒 1:1 对标测试上线，支持多模型路由与既有 CRM/ERP 集成，数字席位全权归企业所有。</div></div>
                 </li>
               </ul>
             </div>
@@ -469,7 +429,7 @@
               <div>
                 <div class="entry-lbl">官方产品与增长架构入口</div>
                 <div class="entry-url">www.wmccai.com/app/kestrel</div>
-                <div class="entry-sub">增长引擎：/kestrel/pipeline · 四阶段交付验收：/kestrel/plans</div>
+                <div class="entry-sub">增长引擎：/kestrel/pipeline · 四阶段验收：/kestrel/plans</div>
               </div>
               <div class="qr-mini"><img src="wmccai_assets/qr_wmccai.png" alt="QR" /></div>
             </div>
@@ -488,19 +448,19 @@
               <ul class="feat-list">
                 <li class="feat-item">
                   <span class="feat-num">01</span>
-                  <div><div class="feat-t">事实校准先行，彻底杜绝 AI 幻觉决策</div><div class="feat-d">选词、广告调价与补货先核单店真实毛利、FBA 库存与趋势；报表缺漏自动拦截，锁死真实商品参数。</div></div>
+                  <div><div class="feat-t">事实校准先行，彻底杜绝 AI 幻觉决策</div><div class="feat-d">选词、调价与补货先核单店真实毛利、FBA 库存与趋势；报表缺漏自动拦截，锁死真实参数。</div></div>
                 </li>
                 <li class="feat-item">
                   <span class="feat-num">02</span>
-                  <div><div class="feat-t">单店物理隔离 · 零凭证上云 · ODR &lt; 1% 守护</div><div class="feat-d">每家店铺独立档案与上下文边界，绝不上传后台密码、API 密钥或 Cookie，全程守护头程周转与账户健康。</div></div>
+                  <div><div class="feat-t">单店物理隔离 · 零凭证上云 · ODR &lt; 1% 守护</div><div class="feat-d">每家店铺独立档案与上下文边界，绝不上传后台密码、API 密钥或 Cookie，全程守护账户健康。</div></div>
                 </li>
                 <li class="feat-item">
                   <span class="feat-num">03</span>
-                  <div><div class="feat-t">默认暂停态输出，人类确认后方可生效</div><div class="feat-d">所有广告预算与调价指令均以暂停态输出，经独立风控校验可逆性与现金流后，由负责人人工放行。</div></div>
+                  <div><div class="feat-t">默认暂停态输出，人类确认后方可生效</div><div class="feat-d">所有广告预算与调价指令均以暂停态输出，经独立风控校验可逆性与现金流后，由负责人放行。</div></div>
                 </li>
                 <li class="feat-item">
                   <span class="feat-num">04</span>
-                  <div><div class="feat-t">差评痛点到 AI 导购视觉闭环 + T+7/14/30 复盘</div><div class="feat-d">将买家真实痛点直译为纯白底零形变主图、场景辅图与五点语义，并按周期自动回填验证持续进化。</div></div>
+                  <div><div class="feat-t">差评痛点到 AI 导购视觉闭环 + T+7/14/30 复盘</div><div class="feat-d">将买家真实痛点直译为纯白底零形变主图、场景辅图与五点语义，并按周期自动回填验证进化。</div></div>
                 </li>
               </ul>
             </div>
@@ -511,7 +471,7 @@
               <div>
                 <div class="entry-lbl">官方产品与双脑架构入口</div>
                 <div class="entry-url">www.wmccai.com/app/meridian</div>
-                <div class="entry-sub">双脑架构：/meridian/architecture · 风控：/meridian/guardrails · 方案：/meridian/plans</div>
+                <div class="entry-sub">架构：/meridian/architecture · 风控：/meridian/guardrails</div>
               </div>
               <div class="qr-mini"><img src="wmccai_assets/qr_wmccai.png" alt="QR" /></div>
             </div>
@@ -530,7 +490,7 @@
               <ul class="feat-list">
                 <li class="feat-item">
                   <span class="feat-num">01</span>
-                  <div><div class="feat-t">无限画布多模型编排与分支对照</div><div class="feat-d">同一画布串联文生图、多参考生视频、局部重绘擦除、智能打光与音视频剪辑，创作过程完整留痕。</div></div>
+                  <div><div class="feat-t">无限画布多模型编排与分支对照</div><div class="feat-d">同一画布串联文生图、多参考生视频、局部重绘擦除、智能打光与音视频剪辑，创作全程留痕。</div></div>
                 </li>
                 <li class="feat-item">
                   <span class="feat-num">02</span>
@@ -538,7 +498,7 @@
                 </li>
                 <li class="feat-item">
                   <span class="feat-num">03</span>
-                  <div><div class="feat-t">内置学习中心、实训工坊与全民 AIGC 赛事引擎</div><div class="feat-d">官方分镜/提示词课 + AI 助教 + 多赛道投稿审核、公开画布只读展映与 H5 社交传播水印。</div></div>
+                  <div><div class="feat-t">内置学习中心、实训工坊与全民 AIGC 赛事引擎</div><div class="feat-d">官方分镜/提示词课 + AI 助教 + 多赛道投稿审核、公开画布只读展映与 H5 传播水印。</div></div>
                 </li>
                 <li class="feat-item">
                   <span class="feat-num">04</span>
@@ -551,9 +511,9 @@
             <div class="hero-img-box"><img src="wmccai_assets/casceneai.jpg" alt="CasceneAI" /></div>
             <div class="entry-box">
               <div>
-                <div class="entry-lbl">独立在线创作台直达入口（可扫码体验）</div>
+                <div class="entry-lbl">独立在线创作台直达入口（扫码体验）</div>
                 <div class="entry-url">https://casceneai.wmccai.com/</div>
-                <div class="entry-sub">介绍：/app/casceneai · 工作室：/casceneai/studio · 赛事：/casceneai/academy</div>
+                <div class="entry-sub">介绍：/app/casceneai · 赛事：/casceneai/academy</div>
               </div>
               <div class="qr-mini"><img src="wmccai_assets/qr_casceneai.png" alt="CasceneAI QR" /></div>
             </div>
@@ -580,7 +540,7 @@
                 </li>
                 <li class="feat-item">
                   <span class="feat-num">03</span>
-                  <div><div class="feat-t">软硬一体三形态 + 园所/文旅景区 20 册起定制</div><div class="feat-d">专属电子绘本（已上线）→ 环保大豆油墨 NFC 精装实体书 → 无屏幕护眼 NFC 故事音箱（规划中）。</div></div>
+                  <div><div class="feat-t">软硬一体三形态 + 园所/文旅景区 20 册起定制</div><div class="feat-d">专属电子绘本（已上线）→ 环保大豆油墨 NFC 精装实体书 → 无屏幕护眼 NFC 故事音箱。</div></div>
                 </li>
                 <li class="feat-item">
                   <span class="feat-num">04</span>
@@ -595,7 +555,7 @@
               <div>
                 <div class="entry-lbl">万般绘独立官网入口（扫码免费试看）</div>
                 <div class="entry-url">https://propics.wmccai.com/</div>
-                <div class="entry-sub">介绍：/app/capekin · 书库：/capekin/books · 音箱：/capekin/speaker · 团购：/capekin/partners</div>
+                <div class="entry-sub">介绍：/app/capekin · 书库：/capekin/books · 团购：/capekin/partners</div>
               </div>
               <div class="qr-mini"><img src="wmccai_assets/qr_capekin.png" alt="Capekin QR" /></div>
             </div>
@@ -618,7 +578,7 @@
           <div class="kpi4-box">
             <div class="kpi4-num">0 学费</div>
             <div class="kpi4-lbl">公益入口 · 零培训贷</div>
-            <div class="kpi4-sub">拒绝强制消费，严守公益合规底线</div>
+            <div class="kpi4-sub">拒绝强制消费，严守公益底线</div>
           </div>
           <div class="kpi4-box">
             <div class="kpi4-num">4,998+</div>
@@ -636,26 +596,26 @@
           <div class="card col sp-between">
             <div>
               <span class="badge-soft">STEP 01 · 场景破冰</span>
-              <div style="font-size: 17px; font-weight: 800; color: #0f172a; margin: 6px 0;">城市全民 AIGC 大赛</div>
-              <div style="font-size: 13px; color: #475569; line-height: 1.55;">以城市文化与文旅主题激活全民创作，单场产出 <b>1,000+</b> 件原创作品，全网自然曝光 <b>100 万–500 万+</b>，低成本沉淀区域数字内容资产。</div>
+              <div style="font-size: 1.3vw; font-weight: 800; color: #0f172a; margin: 0.9vh 0;">城市全民 AIGC 大赛</div>
+              <div style="font-size: 0.98vw; color: #475569; line-height: 1.52;">以城市文化与文旅主题激活全民创作，单场产出 <b>1,000+</b> 件原创作品，全网自然曝光 <b>100 万–500 万+</b>，低成本沉淀区域数字资产。</div>
             </div>
-            <div style="font-size: 11.5px; color: #0f766e; font-weight: 700;">支持 MODE A 示范基地 / MODE B 轻资产联合运营</div>
+            <div style="font-size: 0.88vw; color: #0f766e; font-weight: 700;">支持示范基地 / 轻资产联合运营双轨模式</div>
           </div>
           <div class="card col sp-between">
             <div>
               <span class="badge-soft">STEP 02 · 育才固本</span>
-              <div style="font-size: 17px; font-weight: 800; color: #0f172a; margin: 6px 0;">以赛促学 · 以战代训</div>
-              <div style="font-size: 13px; color: #475569; line-height: 1.55;">面向政务国企提效、本地企业转型、青年 OPC 创客与新媒体视觉就业 <b>4 类分层实训 + 3 层阶梯课</b>，用真实商业订单驱动实战成才。</div>
+              <div style="font-size: 1.3vw; font-weight: 800; color: #0f172a; margin: 0.9vh 0;">以赛促学 · 以战代训</div>
+              <div style="font-size: 0.98vw; color: #475569; line-height: 1.52;">面向政务国企提效、本地企业转型、青年 OPC 创客与新媒体就业 <b>4 类分层实训 + 3 层阶梯课</b>，用真实商业订单驱动实战成才。</div>
             </div>
-            <div style="font-size: 11.5px; color: #0f766e; font-weight: 700;">培养「懂业务、会工具、能产出」复合人才</div>
+            <div style="font-size: 0.88vw; color: #0f766e; font-weight: 700;">培养「懂业务、会工具、能产出」复合人才</div>
           </div>
           <div class="card col sp-between">
             <div>
               <span class="badge-soft">STEP 03 · 跨区生态网</span>
-              <div style="font-size: 17px; font-weight: 800; color: #0f172a; margin: 6px 0;">三年百城协同网络</div>
-              <div style="font-size: 13px; color: #475569; line-height: 1.55;"><b>Year 1</b>（1–3 个旗舰标杆）→ <b>Year 2</b>（10–20 个区域节点）→ <b>Year 3</b>（50–100+ 县域协同网），联动品牌出海实现自我造血。</div>
+              <div style="font-size: 1.3vw; font-weight: 800; color: #0f172a; margin: 0.9vh 0;">三年百城协同网络</div>
+              <div style="font-size: 0.98vw; color: #475569; line-height: 1.52;"><b>Year 1</b>（1–3 旗舰）→ <b>Year 2</b>（10–20 区域节点）→ <b>Year 3</b>（50–100+ 县域协同网），联动品牌出海实现自我造血。</div>
             </div>
-            <div style="font-family: Consolas, monospace; font-size: 11.5px; color: #0f172a; font-weight: 700;">入口：wmccai.com/solutions/government</div>
+            <div style="font-family: Consolas, monospace; font-size: 0.88vw; color: #0f172a; font-weight: 700;">入口：wmccai.com/solutions/government</div>
           </div>
         </div>
       </section>
@@ -666,20 +626,20 @@
         <div class="h2-title">数据不出边界，控制权始终留在企业内部</div>
         <div class="lead-txt">围绕 Sodalent、Kestrel、Meridian 与 CasceneAI 四大商业引擎，为中大型及强合规企业提供专属云 VPC 与本地内网私有化交付。</div>
 
-        <div class="grid2" style="margin-top: 16px;">
-          <div class="card-white" style="border-top: 4px solid #0f766e;">
+        <div class="grid2" style="margin-top: 2vh;">
+          <div class="card-white" style="border-top: 0.45vh solid #0f766e;">
             <span class="badge-soft">交付形态 01</span>
-            <div style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 6px 0;">专属云 VPC 隔离托管</div>
-            <div style="font-size: 13.5px; color: #475569; line-height: 1.62;">
+            <div style="font-size: 1.5vw; font-weight: 800; color: #0f172a; margin: 0.8vh 0;">专属云 VPC 隔离托管</div>
+            <div style="font-size: 1.02vw; color: #475569; line-height: 1.62;">
               • 独立数据库与企业专属向量存储，彻底告别多租户混杂<br>
               • 支持企业 SSO 单点登录，自动同步飞书 / 企微 / 钉钉组织权限<br>
               • 运维零负担，快速上线并按部门灵活扩展算力配额
             </div>
           </div>
-          <div class="card-white" style="border-top: 4px solid #111827;">
+          <div class="card-white" style="border-top: 0.45vh solid #111827;">
             <span class="badge-pill">交付形态 02</span>
-            <div style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 6px 0;">企业本地内网私有化部署</div>
-            <div style="font-size: 13.5px; color: #475569; line-height: 1.62;">
+            <div style="font-size: 1.5vw; font-weight: 800; color: #0f172a; margin: 0.8vh 0;">企业本地内网私有化部署</div>
+            <div style="font-size: 1.02vw; color: #475569; line-height: 1.62;">
               • 支持内网离线 / 半离线运行环境，核心商业数据 100% 不出企<br>
               • 前台工作台、企业管理后台与底层平台三端物理拆分隔离<br>
               • 外部业务系统 API 密钥独立密文托管，严防横向越权访问
@@ -687,24 +647,24 @@
           </div>
         </div>
 
-        <div class="grid3" style="margin-top: 16px; flex: 1;">
+        <div class="grid3" style="margin-top: 2vh; flex: 1;">
           <div class="card">
-            <div style="font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">01 · 执行与生效严格分离</div>
-            <div style="font-size: 12.8px; color: #475569; line-height: 1.55;">调价、对外发信与核心库写入默认挂起，必须经由指定人类负责人审批确认后方可生效。</div>
+            <div style="font-size: 1.15vw; font-weight: 800; color: #0f172a; margin-bottom: 0.8vh;">01 · 执行与生效严格分离</div>
+            <div style="font-size: 0.96vw; color: #475569; line-height: 1.55;">调价、对外发信与核心库写入默认挂起，必须经由指定人类负责人审批确认后方可生效。</div>
           </div>
           <div class="card">
-            <div style="font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">02 · 全链路审计与预算熔断</div>
-            <div style="font-size: 12.8px; color: #475569; line-height: 1.55;">每次检索、推理与外部调用全程留痕可审计，支持按部门/岗位设消耗水位自动熔断告警。</div>
+            <div style="font-size: 1.15vw; font-weight: 800; color: #0f172a; margin-bottom: 0.8vh;">02 · 全链路审计与预算熔断</div>
+            <div style="font-size: 0.96vw; color: #475569; line-height: 1.55;">每次检索、推理与外部调用全程留痕可审计，支持按部门/岗位设消耗水位自动熔断告警。</div>
           </div>
           <div class="card">
-            <div style="font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">03 · 三步灰度稳健上线</div>
-            <div style="font-size: 12.8px; color: #475569; line-height: 1.55;">场景盘点与边界确认 → 沙盒验证与权限配置 → 分部门灰度上线与团队实战陪跑带教。</div>
+            <div style="font-size: 1.15vw; font-weight: 800; color: #0f172a; margin-bottom: 0.8vh;">03 · 三步灰度稳健上线</div>
+            <div style="font-size: 0.96vw; color: #475569; line-height: 1.55;">场景盘点与边界确认 → 沙盒验证与权限配置 → 分部门灰度上线与团队实战陪跑带教。</div>
           </div>
         </div>
 
-        <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px;">
-          <span style="font-size: 13px; font-weight: 700; color: #0f766e;">预约架构师评估与私有化部署清单</span>
-          <span style="font-family: Consolas, monospace; font-size: 13px; font-weight: 700; color: #0f172a;">www.wmccai.com/solutions/enterprise  |  contact@eurhoic.com</span>
+        <div style="margin-top: 1.5vh; display: flex; justify-content: space-between; align-items: center; padding: 1.2vh 1.3vw; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 0.8vw;">
+          <span style="font-size: 1.0vw; font-weight: 700; color: #0f766e;">预约架构师评估与私有化部署清单</span>
+          <span style="font-family: Consolas, monospace; font-size: 1.0vw; font-weight: 700; color: #0f172a;">www.wmccai.com/solutions/enterprise  |  contact@eurhoic.com</span>
         </div>
       </section>
 
@@ -713,11 +673,11 @@
         <div class="kicker">SOLUTION 03 &amp; 04 · WHITELABEL &amp; PARTNERS · 开放赋能与共享收益</div>
         <div class="h2-title">文旅白标品牌联名 × 区域渠道与产业生态合作</div>
 
-        <div class="grid2" style="margin-top: 14px; flex: 1;">
-          <div class="card col sp-between" style="border-top: 4px solid #0f766e;">
+        <div class="grid2" style="margin-top: 1.6vh; flex: 1;">
+          <div class="card col sp-between" style="border-top: 0.45vh solid #0f766e;">
             <div>
               <span class="badge-soft">方案 03 · 文旅赋能与白标联名</span>
-              <div style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 8px 0 12px 0;">用您的城市与品牌，承载成熟多模态产品力</div>
+              <div style="font-size: 1.48vw; font-weight: 800; color: #0f172a; margin: 1vh 0 1.3vh 0;">用您的城市与品牌，承载成熟多模态产品力</div>
               <div class="feat-item" style="background:#ffffff;">
                 <span class="feat-num">A</span>
                 <div><div class="feat-t">城市文旅全民 AIGC 创作赛事</div><div class="feat-d">支持短视频、城市海报与有声多赛道投稿、官方合规审核、公开画布展映与新媒体矩阵分发。</div></div>
@@ -731,13 +691,13 @@
                 <div><div class="feat-t">景区伴手礼 · 园所毕业礼 · 品牌绘本联名</div><div class="feat-d">定制景区 IP 剧情与腰封，游客扫码传照在线生成，环保精装现场提货或直邮到家。</div></div>
               </div>
             </div>
-            <div style="font-family: Consolas, monospace; font-size: 12px; font-weight: 700; color: #0f766e; margin-top: 10px;">直达入口：www.wmccai.com/solutions/whitelabel</div>
+            <div style="font-family: Consolas, monospace; font-size: 0.92vw; font-weight: 700; color: #0f766e; margin-top: 1vh;">直达入口：www.wmccai.com/solutions/whitelabel</div>
           </div>
 
-          <div class="card col sp-between" style="border-top: 4px solid #111827;">
+          <div class="card col sp-between" style="border-top: 0.45vh solid #111827;">
             <div>
               <span class="badge-pill">方案 04 · 区域渠道与生态伙伴</span>
-              <div style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 8px 0 12px 0;">开放三大方案，与地方伙伴共享 AI 落地收益</div>
+              <div style="font-size: 1.48vw; font-weight: 800; color: #0f172a; margin: 1vh 0 1.3vh 0;">开放三大方案，与地方伙伴共享 AI 落地收益</div>
               <div class="feat-item" style="background:#ffffff;">
                 <span class="feat-num">01</span>
                 <div><div class="feat-t">区域渠道与本地政企服务伙伴</div><div class="feat-d">总部供标准演示环境、方案资料与售前架构支持，清晰区域保护与联合交付分润，协助首单落地。</div></div>
@@ -751,7 +711,7 @@
                 <div><div class="feat-t">投融资机构、地方产业引导与科创园区</div><div class="feat-d">欢迎预约深圳总部考察交流与全线产品实机演示，直连核心管理研发团队获取商业化进展与 BP。</div></div>
               </div>
             </div>
-            <div style="font-family: Consolas, monospace; font-size: 12px; font-weight: 700; color: #0f172a; margin-top: 10px;">直达入口：www.wmccai.com/solutions/partners</div>
+            <div style="font-family: Consolas, monospace; font-size: 0.92vw; font-weight: 700; color: #0f172a; margin-top: 1vh;">直达入口：www.wmccai.com/solutions/partners</div>
           </div>
         </div>
       </section>
@@ -761,40 +721,40 @@
         <div class="kicker">STRATEGY &amp; TRUST · 技术赋能场景，场景反哺育才</div>
         <div class="h2-title">三阶段商业闭环 × 内置三道安全工程边界</div>
 
-        <div class="grid3" style="margin-top: 12px;">
-          <div class="card-white" style="border-top: 3px solid #14b8a6;">
-            <div style="font-size: 12px; font-weight: 700; color: #0f766e;">01 · 第一阶段 / 当前抓手</div>
-            <div style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 6px 0;">政府文旅与企业实战破冰</div>
-            <div style="font-size: 12.8px; color: #475569; line-height: 1.55;">围绕城市宣传、文旅推广与企业商业增长，以真实项目与全民 AIGC 赛事为练兵场，低成本沉淀数字资产。</div>
+        <div class="grid3" style="margin-top: 1.4vh;">
+          <div class="card-white" style="border-top: 0.4vh solid #14b8a6;">
+            <div style="font-size: 0.9vw; font-weight: 700; color: #0f766e;">01 · 第一阶段 / 当前抓手</div>
+            <div style="font-size: 1.35vw; font-weight: 800; color: #0f172a; margin: 0.7vh 0;">政府文旅与企业实战破冰</div>
+            <div style="font-size: 0.96vw; color: #475569; line-height: 1.52;">围绕城市宣传、文旅推广与企业商业增长，以真实项目与全民 AIGC 赛事为练兵场，低成本沉淀数字资产。</div>
           </div>
-          <div class="card-white" style="border-top: 3px solid #0f766e;">
-            <div style="font-size: 12px; font-weight: 700; color: #0f766e;">02 · 核心主业 / 发展引擎</div>
-            <div style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 6px 0;">政企联合 AI 全方位人才培养</div>
-            <div style="font-size: 12.8px; color: #475569; line-height: 1.55;">携手地方政府、园区与高校共建本地化实训中心，坚持「以赛促学、以战代训」，规模培育复合型实战人才。</div>
+          <div class="card-white" style="border-top: 0.4vh solid #0f766e;">
+            <div style="font-size: 0.9vw; font-weight: 700; color: #0f766e;">02 · 核心主业 / 发展引擎</div>
+            <div style="font-size: 1.35vw; font-weight: 800; color: #0f172a; margin: 0.7vh 0;">政企联合 AI 全方位人才培养</div>
+            <div style="font-size: 0.96vw; color: #475569; line-height: 1.52;">携手地方政府、园区与高校共建本地化实训中心，坚持「以赛促学、以战代训」，规模培育复合型实战人才。</div>
           </div>
-          <div class="card-white" style="border-top: 3px solid #111827;">
-            <div style="font-size: 12px; font-weight: 700; color: #475569;">03 · 生态拓展 / 长期延伸</div>
-            <div style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 6px 0;">产业带出海与家庭温情消费</div>
-            <div style="font-size: 12.8px; color: #475569; line-height: 1.55;">联动 Meridian 赋能区域源头制造品牌出海，并向万般绘等家庭温情消费延伸，开辟本土创作者变现空间。</div>
+          <div class="card-white" style="border-top: 0.4vh solid #111827;">
+            <div style="font-size: 0.9vw; font-weight: 700; color: #475569;">03 · 生态拓展 / 长期延伸</div>
+            <div style="font-size: 1.35vw; font-weight: 800; color: #0f172a; margin: 0.7vh 0;">产业带出海与家庭温情消费</div>
+            <div style="font-size: 0.96vw; color: #475569; line-height: 1.52;">联动 Meridian 赋能区域源头制造品牌出海，并向万般绘等家庭温情消费延伸，开辟本土创作者变现空间。</div>
           </div>
         </div>
 
-        <div style="margin-top: 18px; font-size: 13px; font-weight: 800; color: #0f172a; letter-spacing: 0.8px;">内置安全与工程边界（BUILT-IN GUARDRAILS）</div>
-        <div class="grid3" style="margin-top: 10px; flex: 1;">
+        <div style="margin-top: 2.2vh; font-size: 1.0vw; font-weight: 800; color: #0f172a; letter-spacing: 0.6px;">内置安全与工程边界（BUILT-IN GUARDRAILS）</div>
+        <div class="grid3" style="margin-top: 1.2vh; flex: 1;">
           <div class="card" style="background: #0f172a; border-color: #1e293b; color: #f8fafc;">
-            <div style="font-family: Consolas, monospace; font-size: 12px; font-weight: 700; color: #2dd4bf;">GATE · 01</div>
-            <div style="font-size: 18px; font-weight: 800; margin: 8px 0;">执行与生效分离</div>
-            <div style="font-size: 12.8px; color: #cbd5e1; line-height: 1.58;">数字员工负责汇总、草稿与推演；涉外发送、改价及关键业务写入必须经由人类负责人确认生效，默认拒绝越权。</div>
+            <div style="font-family: Consolas, monospace; font-size: 0.92vw; font-weight: 700; color: #2dd4bf;">GATE · 01</div>
+            <div style="font-size: 1.35vw; font-weight: 800; margin: 0.9vh 0;">执行与生效分离</div>
+            <div style="font-size: 0.96vw; color: #cbd5e1; line-height: 1.55;">数字员工负责汇总、草稿与推演；涉外发送、改价及关键业务写入必须经由人类负责人确认生效，默认拒绝越权。</div>
           </div>
           <div class="card" style="background: #0f172a; border-color: #1e293b; color: #f8fafc;">
-            <div style="font-family: Consolas, monospace; font-size: 12px; font-weight: 700; color: #38bdf8;">VAULT · 02</div>
-            <div style="font-size: 18px; font-weight: 800; margin: 8px 0;">私有化与物理隔离</div>
-            <div style="font-size: 12.8px; color: #cbd5e1; line-height: 1.58;">支持专属云与企业本地内网部署，确保跨境单店账本、企业知识资产与政企多租户数据在架构层彻底隔离零串扰。</div>
+            <div style="font-family: Consolas, monospace; font-size: 0.92vw; font-weight: 700; color: #38bdf8;">VAULT · 02</div>
+            <div style="font-size: 1.35vw; font-weight: 800; margin: 0.9vh 0;">私有化与物理隔离</div>
+            <div style="font-size: 0.96vw; color: #cbd5e1; line-height: 1.55;">支持专属云与企业本地内网部署，确保跨境单店账本、企业知识资产与政企多租户数据在架构层彻底隔离零串扰。</div>
           </div>
           <div class="card" style="background: #0f172a; border-color: #1e293b; color: #f8fafc;">
-            <div style="font-family: Consolas, monospace; font-size: 12px; font-weight: 700; color: #fbbf24;">AUDIT · 03</div>
-            <div style="font-size: 18px; font-weight: 800; margin: 8px 0;">全链路合规溯源</div>
-            <div style="font-size: 12.8px; color: #cbd5e1; line-height: 1.58;">严格落实 AIGC 生成内容规范标识与数据脱敏原则，每次任务执行、审批放行与成果交付全程可审计回溯。</div>
+            <div style="font-family: Consolas, monospace; font-size: 0.92vw; font-weight: 700; color: #fbbf24;">AUDIT · 03</div>
+            <div style="font-size: 1.35vw; font-weight: 800; margin: 0.9vh 0;">全链路合规溯源</div>
+            <div style="font-size: 0.96vw; color: #cbd5e1; line-height: 1.55;">严格落实 AIGC 生成内容规范标识与数据脱敏原则，每次任务执行、审批放行与成果交付全程可审计回溯。</div>
           </div>
         </div>
       </section>
@@ -804,54 +764,54 @@
         <div class="kicker">ABOUT EURHOIC · 深圳市万幕成川人工智能科技有限公司</div>
         <div class="h2-title">聚沙成塔，万幕成川 — 双核心技术底座驱动五条产业曲线</div>
 
-        <div class="grid2" style="margin-top: 14px;">
-          <div class="card-white" style="border-left: 5px solid #0f766e;">
-            <div style="font-size: 12px; font-weight: 700; color: #0f766e;">CORE ENGINE 01</div>
-            <div style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 6px 0;">可控多智能体底座（Multi-Agent）</div>
-            <div style="font-size: 13.2px; color: #475569; line-height: 1.6;">驱动 <b>Sodalent</b>（企业数字同事）、<b>Kestrel</b>（全球增长获客）与 <b>Meridian</b>（跨境双脑出海），将顶尖业务团队的判断力固化为可控、可审计、可复利进化的数字组织力。</div>
+        <div class="grid2" style="margin-top: 1.8vh;">
+          <div class="card-white" style="border-left: 0.4vw solid #0f766e;">
+            <div style="font-size: 0.9vw; font-weight: 700; color: #0f766e;">CORE ENGINE 01</div>
+            <div style="font-size: 1.5vw; font-weight: 800; color: #0f172a; margin: 0.8vh 0;">可控多智能体底座（Multi-Agent）</div>
+            <div style="font-size: 1.0vw; color: #475569; line-height: 1.58;">驱动 <b>Sodalent</b>（企业数字同事）、<b>Kestrel</b>（全球增长获客）与 <b>Meridian</b>（跨境双脑出海），将顶尖业务团队的判断力固化为可控、可审计、可复利进化的数字组织力。</div>
           </div>
-          <div class="card-white" style="border-left: 5px solid #111827;">
-            <div style="font-size: 12px; font-weight: 700; color: #475569;">CORE ENGINE 02</div>
-            <div style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 6px 0;">自研多模态生成底座（Multimodal AI）</div>
-            <div style="font-size: 13.2px; color: #475569; line-height: 1.6;">驱动 <b>CasceneAI</b>（商业视觉 / 政企实训 / 多租户白标）与 <b>万般绘 Capekin</b>（家庭定制童书与文旅伴手礼），打通跨镜头角色一致性与实体精装履约闭环。</div>
-          </div>
-        </div>
-
-        <div style="margin-top: 20px; font-size: 13px; font-weight: 800; color: #0f172a; letter-spacing: 0.8px;">五步一站式落地闭环（全链路实战陪跑，确保每一套系统真正跑起来）</div>
-        <div style="display: flex; justify-content: space-between; margin-top: 10px;">
-          <div class="card" style="width: 18.8%; text-align: center; padding: 16px 10px;">
-            <div style="font-family: Consolas, monospace; font-size: 22px; font-weight: 800; color: #0f766e;">01</div>
-            <div style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 6px 0;">市场商业洞察</div>
-            <div style="font-size: 12px; color: #64748b;">真实业务调研与痛点诊断</div>
-          </div>
-          <div class="card" style="width: 18.8%; text-align: center; padding: 16px 10px;">
-            <div style="font-family: Consolas, monospace; font-size: 22px; font-weight: 800; color: #0f766e;">02</div>
-            <div style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 6px 0;">整体方案策划</div>
-            <div style="font-size: 12px; color: #64748b;">明晰边界、风控与验收指标</div>
-          </div>
-          <div class="card" style="width: 18.8%; text-align: center; padding: 16px 10px;">
-            <div style="font-family: Consolas, monospace; font-size: 22px; font-weight: 800; color: #0f766e;">03</div>
-            <div style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 6px 0;">产品定制开发</div>
-            <div style="font-size: 12px; color: #64748b;">专属云/私有化隔离搭建</div>
-          </div>
-          <div class="card" style="width: 18.8%; text-align: center; padding: 16px 10px;">
-            <div style="font-family: Consolas, monospace; font-size: 22px; font-weight: 800; color: #0f766e;">04</div>
-            <div style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 6px 0;">本地团队搭建</div>
-            <div style="font-size: 12px; color: #64748b;">实战带教与骨干认证赋能</div>
-          </div>
-          <div class="card" style="width: 18.8%; text-align: center; padding: 16px 10px;">
-            <div style="font-family: Consolas, monospace; font-size: 22px; font-weight: 800; color: #0f766e;">05</div>
-            <div style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 6px 0;">持续运营执行</div>
-            <div style="font-size: 12px; color: #64748b;">周期复盘迭代与长期增长</div>
+          <div class="card-white" style="border-left: 0.4vw solid #111827;">
+            <div style="font-size: 0.9vw; font-weight: 700; color: #475569;">CORE ENGINE 02</div>
+            <div style="font-size: 1.5vw; font-weight: 800; color: #0f172a; margin: 0.8vh 0;">自研多模态生成底座（Multimodal AI）</div>
+            <div style="font-size: 1.0vw; color: #475569; line-height: 1.58;">驱动 <b>CasceneAI</b>（商业视觉 / 政企实训 / 多租户白标）与 <b>万般绘 Capekin</b>（家庭定制童书与文旅伴手礼），打通跨镜头角色一致性与实体精装履约闭环。</div>
           </div>
         </div>
 
-        <div style="margin-top: 18px; display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: #111827; color: #f8fafc; border-radius: 12px;">
+        <div style="margin-top: 2.4vh; font-size: 1.0vw; font-weight: 800; color: #0f172a; letter-spacing: 0.6px;">五步一站式落地闭环（全链路实战陪跑，确保每一套系统真正跑起来）</div>
+        <div style="display: flex; justify-content: space-between; margin-top: 1.4vh; flex: 1;">
+          <div class="card" style="width: 18.8%; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+            <div style="font-family: Consolas, monospace; font-size: 1.75vw; font-weight: 800; color: #0f766e;">01</div>
+            <div style="font-size: 1.15vw; font-weight: 800; color: #0f172a; margin: 0.8vh 0;">市场商业洞察</div>
+            <div style="font-size: 0.92vw; color: #64748b;">真实业务调研与痛点诊断</div>
+          </div>
+          <div class="card" style="width: 18.8%; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+            <div style="font-family: Consolas, monospace; font-size: 1.75vw; font-weight: 800; color: #0f766e;">02</div>
+            <div style="font-size: 1.15vw; font-weight: 800; color: #0f172a; margin: 0.8vh 0;">整体方案策划</div>
+            <div style="font-size: 0.92vw; color: #64748b;">明晰边界、风控与验收指标</div>
+          </div>
+          <div class="card" style="width: 18.8%; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+            <div style="font-family: Consolas, monospace; font-size: 1.75vw; font-weight: 800; color: #0f766e;">03</div>
+            <div style="font-size: 1.15vw; font-weight: 800; color: #0f172a; margin: 0.8vh 0;">产品定制开发</div>
+            <div style="font-size: 0.92vw; color: #64748b;">专属云/私有化隔离搭建</div>
+          </div>
+          <div class="card" style="width: 18.8%; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+            <div style="font-family: Consolas, monospace; font-size: 1.75vw; font-weight: 800; color: #0f766e;">04</div>
+            <div style="font-size: 1.15vw; font-weight: 800; color: #0f172a; margin: 0.8vh 0;">本地团队搭建</div>
+            <div style="font-size: 0.92vw; color: #64748b;">实战带教与骨干认证赋能</div>
+          </div>
+          <div class="card" style="width: 18.8%; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+            <div style="font-family: Consolas, monospace; font-size: 1.75vw; font-weight: 800; color: #0f766e;">05</div>
+            <div style="font-size: 1.15vw; font-weight: 800; color: #0f172a; margin: 0.8vh 0;">持续运营执行</div>
+            <div style="font-size: 0.92vw; color: #64748b;">周期复盘迭代与长期增长</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 2vh; display: flex; justify-content: space-between; align-items: center; padding: 1.6vh 1.6vw; background: #111827; color: #f8fafc; border-radius: 0.9vw;">
           <div>
-            <div style="font-size: 15px; font-weight: 800;">深圳市万幕成川人工智能科技有限公司 · 中国深圳</div>
-            <div style="font-size: 12px; color: #94a3b8; margin-top: 3px;">粤ICP备2026062809号 · 公网安备办理中 · 合规公示：www.wmccai.com/legal/compliance</div>
+            <div style="font-size: 1.15vw; font-weight: 800;">深圳市万幕成川人工智能科技有限公司 · 中国深圳</div>
+            <div style="font-size: 0.9vw; color: #94a3b8; margin-top: 0.35vh;">粤ICP备2026062809号 · 公网安备办理中 · 合规公示：www.wmccai.com/legal/compliance</div>
           </div>
-          <div style="font-family: Consolas, monospace; font-size: 14px; font-weight: 700; color: #2dd4bf;">contact@eurhoic.com</div>
+          <div style="font-family: Consolas, monospace; font-size: 1.1vw; font-weight: 700; color: #2dd4bf;">contact@eurhoic.com</div>
         </div>
       </section>
 
@@ -861,52 +821,52 @@
         <div class="h2-title">万幕成川 · 把前沿 AI 真正融入真实业务</div>
         <div class="lead-txt">提交合作意向后 <b style="color:#2dd4bf;">1 个工作日内</b> 由对应业务或技术负责人直接对齐交流 · 支持预约深圳总部实地考察与实机演示</div>
 
-        <div class="row sp-between" style="margin-top: 18px; flex: 1;">
+        <div class="row sp-between" style="margin-top: 2.2vh; flex: 1;">
           <!-- 左：五大产品直达入口 -->
           <div class="card-dark col sp-between" style="width: 31.5%;">
             <div>
-              <div style="font-size: 13px; font-weight: 800; color: #2dd4bf; letter-spacing: 0.8px; margin-bottom: 12px;">五大产品官网直达入口</div>
-              <div style="margin-bottom: 11px;"><div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">Sodalent 企业数字同事</div><div style="font-family: Consolas, monospace; font-size: 11.5px; color: #94a3b8;">wmccai.com/app/sodalent</div></div>
-              <div style="margin-bottom: 11px;"><div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">Kestrel 全球获客增长</div><div style="font-family: Consolas, monospace; font-size: 11.5px; color: #94a3b8;">wmccai.com/app/kestrel</div></div>
-              <div style="margin-bottom: 11px;"><div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">Meridian 跨境双脑运营</div><div style="font-family: Consolas, monospace; font-size: 11.5px; color: #94a3b8;">wmccai.com/app/meridian</div></div>
-              <div style="margin-bottom: 11px;"><div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">CasceneAI 在线创作台</div><div style="font-family: Consolas, monospace; font-size: 11.5px; color: #5eead4;">casceneai.wmccai.com</div></div>
-              <div><div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">万般绘 Capekin 定制童书</div><div style="font-family: Consolas, monospace; font-size: 11.5px; color: #5eead4;">propics.wmccai.com</div></div>
+              <div style="font-size: 1.0vw; font-weight: 800; color: #2dd4bf; letter-spacing: 0.6px; margin-bottom: 1.5vh;">五大产品官网直达入口</div>
+              <div style="margin-bottom: 1.5vh;"><div style="font-size: 1.12vw; font-weight: 700; color: #ffffff;">Sodalent 企业数字同事</div><div style="font-family: Consolas, monospace; font-size: 0.88vw; color: #94a3b8;">wmccai.com/app/sodalent</div></div>
+              <div style="margin-bottom: 1.5vh;"><div style="font-size: 1.12vw; font-weight: 700; color: #ffffff;">Kestrel 全球获客增长</div><div style="font-family: Consolas, monospace; font-size: 0.88vw; color: #94a3b8;">wmccai.com/app/kestrel</div></div>
+              <div style="margin-bottom: 1.5vh;"><div style="font-size: 1.12vw; font-weight: 700; color: #ffffff;">Meridian 跨境双脑运营</div><div style="font-family: Consolas, monospace; font-size: 0.88vw; color: #94a3b8;">wmccai.com/app/meridian</div></div>
+              <div style="margin-bottom: 1.5vh;"><div style="font-size: 1.12vw; font-weight: 700; color: #ffffff;">CasceneAI 在线创作台</div><div style="font-family: Consolas, monospace; font-size: 0.88vw; color: #5eead4;">casceneai.wmccai.com</div></div>
+              <div><div style="font-size: 1.12vw; font-weight: 700; color: #ffffff;">万般绘 Capekin 定制童书</div><div style="font-family: Consolas, monospace; font-size: 0.88vw; color: #5eead4;">propics.wmccai.com</div></div>
             </div>
           </div>
 
           <!-- 中：四大解决方案与预约入口 -->
           <div class="card-dark col sp-between" style="width: 31.5%;">
             <div>
-              <div style="font-size: 13px; font-weight: 800; color: #38bdf8; letter-spacing: 0.8px; margin-bottom: 12px;">四大解决方案与合作通道</div>
-              <div style="margin-bottom: 11px;"><div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">政企联合 AI 人才培养中心</div><div style="font-family: Consolas, monospace; font-size: 11.5px; color: #94a3b8;">wmccai.com/solutions/government</div></div>
-              <div style="margin-bottom: 11px;"><div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">企业 AI 落地与私有化</div><div style="font-family: Consolas, monospace; font-size: 11.5px; color: #94a3b8;">wmccai.com/solutions/enterprise</div></div>
-              <div style="margin-bottom: 11px;"><div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">文旅赛事与多租户白标联名</div><div style="font-family: Consolas, monospace; font-size: 11.5px; color: #94a3b8;">wmccai.com/solutions/whitelabel</div></div>
-              <div style="margin-bottom: 11px;"><div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">区域渠道、生态与投融资</div><div style="font-family: Consolas, monospace; font-size: 11.5px; color: #94a3b8;">wmccai.com/solutions/partners</div></div>
-              <div><div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">官方预约与商务邮箱</div><div style="font-family: Consolas, monospace; font-size: 11.5px; color: #fbbf24;">wmccai.com/contact · contact@eurhoic.com</div></div>
+              <div style="font-size: 1.0vw; font-weight: 800; color: #38bdf8; letter-spacing: 0.6px; margin-bottom: 1.5vh;">四大解决方案与合作通道</div>
+              <div style="margin-bottom: 1.5vh;"><div style="font-size: 1.12vw; font-weight: 700; color: #ffffff;">政企联合 AI 人才培养中心</div><div style="font-family: Consolas, monospace; font-size: 0.88vw; color: #94a3b8;">wmccai.com/solutions/government</div></div>
+              <div style="margin-bottom: 1.5vh;"><div style="font-size: 1.12vw; font-weight: 700; color: #ffffff;">企业 AI 落地与私有化</div><div style="font-family: Consolas, monospace; font-size: 0.88vw; color: #94a3b8;">wmccai.com/solutions/enterprise</div></div>
+              <div style="margin-bottom: 1.5vh;"><div style="font-size: 1.12vw; font-weight: 700; color: #ffffff;">文旅赛事与多租户白标联名</div><div style="font-family: Consolas, monospace; font-size: 0.88vw; color: #94a3b8;">wmccai.com/solutions/whitelabel</div></div>
+              <div style="margin-bottom: 1.5vh;"><div style="font-size: 1.12vw; font-weight: 700; color: #ffffff;">区域渠道、生态与投融资</div><div style="font-family: Consolas, monospace; font-size: 0.88vw; color: #94a3b8;">wmccai.com/solutions/partners</div></div>
+              <div><div style="font-size: 1.12vw; font-weight: 700; color: #ffffff;">官方预约与商务邮箱</div><div style="font-family: Consolas, monospace; font-size: 0.88vw; color: #fbbf24;">wmccai.com/contact · contact@eurhoic.com</div></div>
             </div>
           </div>
 
           <!-- 右：三枚官方直达二维码 -->
           <div class="card-dark col sp-between" style="width: 34%;">
-            <div style="font-size: 13px; font-weight: 800; color: #fbbf24; letter-spacing: 0.8px; margin-bottom: 8px;">微信扫码 · 直达官方体验入口</div>
-            <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="font-size: 1.0vw; font-weight: 800; color: #fbbf24; letter-spacing: 0.6px;">微信扫码 · 直达官方体验入口</div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin: 1.5vh 0;">
               <div style="width: 31%; text-align: center;">
-                <div style="background:#ffffff; padding:6px; border-radius:10px;"><img src="wmccai_assets/qr_wmccai.png" alt="主站" style="width:100%; display:block;" /></div>
-                <div style="font-size: 12px; font-weight: 700; color: #ffffff; margin-top: 8px;">集团主官网</div>
-                <div style="font-family: Consolas, monospace; font-size: 9.5px; color: #94a3b8; margin-top: 2px;">wmccai.com</div>
+                <div style="background:#ffffff; padding:0.5vw; border-radius:0.75vw;"><img src="wmccai_assets/qr_wmccai.png" alt="主站" style="width:100%; display:block;" /></div>
+                <div style="font-size: 0.94vw; font-weight: 700; color: #ffffff; margin-top: 0.9vh;">集团主官网</div>
+                <div style="font-family: Consolas, monospace; font-size: 0.74vw; color: #94a3b8; margin-top: 0.2vh;">wmccai.com</div>
               </div>
               <div style="width: 31%; text-align: center;">
-                <div style="background:#ffffff; padding:6px; border-radius:10px;"><img src="wmccai_assets/qr_casceneai.png" alt="CasceneAI" style="width:100%; display:block;" /></div>
-                <div style="font-size: 12px; font-weight: 700; color: #ffffff; margin-top: 8px;">CasceneAI</div>
-                <div style="font-family: Consolas, monospace; font-size: 9.5px; color: #5eead4; margin-top: 2px;">创作工作台</div>
+                <div style="background:#ffffff; padding:0.5vw; border-radius:0.75vw;"><img src="wmccai_assets/qr_casceneai.png" alt="CasceneAI" style="width:100%; display:block;" /></div>
+                <div style="font-size: 0.94vw; font-weight: 700; color: #ffffff; margin-top: 0.9vh;">CasceneAI</div>
+                <div style="font-family: Consolas, monospace; font-size: 0.74vw; color: #5eead4; margin-top: 0.2vh;">创作工作台</div>
               </div>
               <div style="width: 31%; text-align: center;">
-                <div style="background:#ffffff; padding:6px; border-radius:10px;"><img src="wmccai_assets/qr_capekin.png" alt="万般绘" style="width:100%; display:block;" /></div>
-                <div style="font-size: 12px; font-weight: 700; color: #ffffff; margin-top: 8px;">万般绘</div>
-                <div style="font-family: Consolas, monospace; font-size: 9.5px; color: #5eead4; margin-top: 2px;">免费试看绘本</div>
+                <div style="background:#ffffff; padding:0.5vw; border-radius:0.75vw;"><img src="wmccai_assets/qr_capekin.png" alt="万般绘" style="width:100%; display:block;" /></div>
+                <div style="font-size: 0.94vw; font-weight: 700; color: #ffffff; margin-top: 0.9vh;">万般绘</div>
+                <div style="font-family: Consolas, monospace; font-size: 0.74vw; color: #5eead4; margin-top: 0.2vh;">免费试看绘本</div>
               </div>
             </div>
-            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 11.5px; color: #94a3b8; line-height: 1.55;">
+            <div style="padding-top: 1.4vh; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.86vw; color: #94a3b8; line-height: 1.55;">
               © 2026 深圳市万幕成川人工智能科技有限公司 · Eurhoic.<br>
               中国 · 深圳 ｜ 粤ICP备2026062809号 ｜ www.wmccai.com
             </div>
@@ -921,7 +881,7 @@
       <div class="bb-l" onclick="togglePlay()" style="cursor:pointer;">
         <span class="play-dot" id="playDot"></span>
         <span class="bb-slide-title" id="bbTitle">万幕成川 Eurhoic · 全官网品牌全景</span>
-        <span style="opacity:0.75;">遥控左右键切页 · 确定键暂停/继续 · 4K 纯矢量超清 v2</span>
+        <span style="opacity:0.75;">遥控左右键切页 · 确定键暂停/继续 · 4K 纯矢量超清 v3</span>
       </div>
       <div class="bb-pips" id="bbPips"></div>
     </footer>
@@ -935,7 +895,6 @@
       var playing = true;
       var elapsed = 0;
 
-      var frameEl = document.getElementById('stageFrame');
       var topBar = document.getElementById('topBar');
       var botBar = document.getElementById('botBar');
       var tbUrl = document.getElementById('tbUrl');
@@ -951,17 +910,6 @@
 
       function pad2(n) { return n < 10 ? '0' + n : '' + n; }
 
-      // 矢量舞台按视口等比铺满（在 1080p / 4K 电视上纯矢量抗锯齿渲染，零模糊零溢出）
-      function fitStage() {
-        var vw = window.innerWidth || 1280;
-        var vh = window.innerHeight || 720;
-        var s = Math.min(vw / 1280, vh / 720);
-        frameEl.style.transform = 'translate(-50%, -50%) scale(' + s.toFixed(4) + ')';
-      }
-      window.addEventListener('resize', fitStage);
-      fitStage();
-
-      // 生成 12 个页码指示点
       for (var i = 0; i < slides.length; i++) {
         var p = document.createElement('span');
         p.className = 'pip' + (i === 0 ? ' on' : '');
@@ -972,7 +920,6 @@
         pipEls.push(p);
       }
 
-      // 顶部导航点击直达
       for (var t = 0; t < secTabs.length; t++) {
         (function (tab) {
           tab.onclick = function () {
