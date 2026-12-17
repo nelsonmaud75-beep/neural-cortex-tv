@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>万幕成川 Eurhoic · 官网幻灯片展示</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #0d1117;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      user-select: none;
+    }
+    .deck {
+      position: relative; width: 100%; height: 100%;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+      opacity: 0;
+      transition: opacity 0.85s ease;
+      z-index: 1;
+      background: #ffffff;
+    }
+    .slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+    .slide img {
+      display: block;
+      width: 100%; height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+    }
+    .slide.dark-bg, .slide.dark-bg img {
+      background: #141414;
+    }
+    /* 底部极细自动轮播进度条 */
+    .prog-track {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 4px;
+      background: rgba(15, 23, 42, 0.14);
+      z-index: 20;
+    }
+    .prog-bar {
+      width: 0%; height: 100%;
+      background: linear-gradient(90deg, #0ea5a4, #111827);
+      transition: width 0.25s linear;
+    }
+    /* 右下角克制半透明胶囊：页码 + 章节名 + 播放态 */
+    .hud {
+      position: fixed; right: 20px; bottom: 16px; z-index: 25;
+      display: flex; align-items: center;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc; font-size: 13px; line-height: 1;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .hud-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #2dd4bf; margin-right: 9px;
+      box-shadow: 0 0 8px #2dd4bf;
+    }
+    .hud-dot.paused {
+      background: #fbbf24;
+      box-shadow: 0 0 8px #fbbf24;
+    }
+    .hud-num {
+      font-family: Consolas, monospace; font-weight: 700;
+      color: #5eead4; margin-right: 10px;
+    }
+    .hud-title {
+      color: #f1f5f9; font-weight: 500;
+      margin-right: 12px;
+      white-space: nowrap;
+    }
+    .dots {
+      display: flex; align-items: center;
+    }
+    .d-pip {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.32);
+      margin-left: 5px;
+      cursor: pointer;
+    }
+    .d-pip.on {
+      width: 16px; border-radius: 999px;
+      background: #2dd4bf;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck"></div>
+
+  <div class="hud" id="hud" onclick="togglePlay()">
+    <span class="hud-dot" id="hudDot"></span>
+    <span class="hud-num" id="hudNum">01 / 08</span>
+    <span class="hud-title" id="hudTitle">万幕成川 Eurhoic · 品牌全景</span>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="prog-track"><div class="prog-bar" id="progBar"></div></div>
+
+  <script>
+    (function () {
+      var SLIDES = [{"img": "wmccai_slides/slide_01.jpg", "title": "万幕成川 Eurhoic · 品牌全景"}, {"img": "wmccai_slides/slide_02.jpg", "title": "2B 核心生产力 · Sodalent / Kestrel / Meridian"}, {"img": "wmccai_slides/slide_03.jpg", "title": "三大工程落地原则 · 多模态底座"}, {"img": "wmccai_slides/slide_04.jpg", "title": "2G 产教文旅 & 2C 消费 · CasceneAI / 万般绘"}, {"img": "wmccai_slides/slide_05.jpg", "title": "战略演进与商业闭环 · 三阶段路径"}, {"img": "wmccai_slides/slide_06.jpg", "title": "内置安全与工程边界 · GATE / VAULT / AUDIT"}, {"img": "wmccai_slides/slide_07.jpg", "title": "解决方案与产业合作 · 三大方向"}, {"img": "wmccai_slides/slide_08.jpg", "title": "万幕成川 · 把前沿 AI 真正融入真实业务"}];
+      var DURATION_MS = 8000;
+      var cur = 0;
+      var playing = true;
+      var elapsed = 0;
+      var deckEl = document.getElementById('deck');
+      var dotsEl = document.getElementById('dots');
+      var hudNum = document.getElementById('hudNum');
+      var hudTitle = document.getElementById('hudTitle');
+      var hudDot = document.getElementById('hudDot');
+      var progBar = document.getElementById('progBar');
+
+      var slideEls = [];
+      var pipEls = [];
+
+      for (var i = 0; i < SLIDES.length; i++) {
+        var s = document.createElement('div');
+        s.className = 'slide' + (i === 0 ? ' active' : '') + (i === SLIDES.length - 1 ? ' dark-bg' : '');
+        var img = document.createElement('img');
+        img.src = SLIDES[i].img + '?v=1';
+        img.alt = SLIDES[i].title;
+        s.appendChild(img);
+        deckEl.appendChild(s);
+        slideEls.push(s);
+
+        var p = document.createElement('span');
+        p.className = 'd-pip' + (i === 0 ? ' on' : '');
+        (function (idx) {
+          p.onclick = function (e) {
+            if (e && e.stopPropagation) e.stopPropagation();
+            goTo(idx);
+          };
+        })(i);
+        dotsEl.appendChild(p);
+        pipEls.push(p);
+      }
+
+      function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+      function goTo(idx) {
+        var next = (idx + SLIDES.length) % SLIDES.length;
+        if (slideEls[cur]) slideEls[cur].className = 'slide' + (cur === SLIDES.length - 1 ? ' dark-bg' : '');
+        if (pipEls[cur]) pipEls[cur].className = 'd-pip';
+        cur = next;
+        if (slideEls[cur]) slideEls[cur].className = 'slide active' + (cur === SLIDES.length - 1 ? ' dark-bg' : '');
+        if (pipEls[cur]) pipEls[cur].className = 'd-pip on';
+        hudNum.textContent = pad2(cur + 1) + ' / ' + pad2(SLIDES.length);
+        hudTitle.textContent = SLIDES[cur].title;
+        elapsed = 0;
+        progBar.style.width = '0%';
+      }
+
+      window.togglePlay = function () {
+        playing = !playing;
+        hudDot.className = playing ? 'hud-dot' : 'hud-dot paused';
+      };
+
+      // 遥控器支持：左右键切页、确定键/空格暂停或继续播放
+      document.addEventListener('keydown', function (e) {
+        var k = e.keyCode || e.which;
+        if (k === 39 || k === 40 || k === 34) { goTo(cur + 1); }
+        else if (k === 37 || k === 38 || k === 33) { goTo(cur - 1); }
+        else if (k === 13 || k === 32) { window.togglePlay(); }
+      });
+
+      setInterval(function () {
+        if (!playing) return;
+        elapsed += 250;
+        if (elapsed >= DURATION_MS) {
+          goTo(cur + 1);
+        } else {
+          progBar.style.width = ((elapsed / DURATION_MS) * 100).toFixed(1) + '%';
+        }
+      }, 250);
+    })();
+  </script>
+</body>
+</html>
