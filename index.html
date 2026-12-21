@@ -416,7 +416,7 @@
       <button class="pill-btn live-on" id="btnLive" onclick="setMode('live')">实盘 LIVE</button>
       <button class="pill-btn" id="btnDemo" onclick="setMode('demo')">演示 DEMO</button>
       <button class="pill-btn active" id="btnAuto" onclick="toggleAuto()">自动巡航</button>
-      <span class="pill-btn live-on">SECOND BRAIN · v12</span>
+      <span class="pill-btn live-on">SECOND BRAIN · v13</span>
     </div>
   </header>
 
@@ -500,7 +500,7 @@
     </div>
     <div class="bb-r">
       <button class="audio-btn off" id="btnAudio" onclick="toggleAudio()">⚡ 极速流畅模式</button>
-      <span id="liveSyncBadge" style="color:#34d399">● LIVE · v12</span>
+      <span id="liveSyncBadge" style="color:#34d399">● LIVE · v13</span>
       <span>FPS <b id="fpsNum">30</b></span>
     </div>
   </footer>
@@ -1063,19 +1063,18 @@
       var fpsF = 0, fpsT = Date.now(), lastFrameMs = 0, lastBarMs = 0;
       var orbitAngle = 0, pulseT = 0, barPhase = 0;
       var sparkBarEls = [];
-      function animLoop(ts) {
+      function animLoop() {
         requestAnimationFrame(animLoop);
-        var now = ts || Date.now();
-        if (lastFrameMs && (now - lastFrameMs) < 31) return; // Lock smooth 30 FPS on TV WebView
-        var dt = lastFrameMs ? Math.min(0.08, (now - lastFrameMs) * 0.001) : 0.033;
+        var now = Date.now();
+        if (lastFrameMs && now >= lastFrameMs && (now - lastFrameMs) < 31) return; // Lock smooth 30 FPS on TV WebView
+        var dt = (lastFrameMs && now > lastFrameMs) ? Math.min(0.08, (now - lastFrameMs) * 0.001) : 0.033;
         lastFrameMs = now;
 
         fpsF++;
-        var wallNow = Date.now();
-        if (wallNow - fpsT >= 1000) {
+        if (now - fpsT >= 1000) {
           var fpsEl = document.getElementById('fpsNum');
-          if (fpsEl) fpsEl.textContent = Math.round(fpsF * 1000 / (wallNow - fpsT));
-          fpsF = 0; fpsT = wallNow;
+          if (fpsEl) fpsEl.textContent = Math.round(fpsF * 1000 / (now - fpsT));
+          fpsF = 0; fpsT = now;
         }
 
         // Ultra-fast 1:1 pixel blit (NO bilinear scale resampling!) + 38 crisp 3D orbiting stars
